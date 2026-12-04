@@ -48,11 +48,13 @@ export const metadata: Metadata = {
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
     description: SITE_CONFIG.description,
     url: SITE_CONFIG.url,
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "StudentKit — Free All-in-One Student Utility Platform" }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
     description: SITE_CONFIG.description,
+    images: ["/og-image.jpg"],
   },
   verification: {
     google: "_WmFqOhj4R4FNTRalfB3-fNubJaTTmDvvfuzTJ6l34s",
