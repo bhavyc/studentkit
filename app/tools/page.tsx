@@ -7,6 +7,17 @@ export const metadata: Metadata = {
   title: "All Tools",
   description: `Explore all ${TOOLS.length} free browser-based student utilities for PDFs, studying, assignment covers, CGPA/SGPA calculation, productivity, and citations.`,
   alternates: { canonical: "/tools/" },
+  openGraph: {
+    title: "All Tools | StudentKit",
+    description: `Explore all ${TOOLS.length} free browser-based student utilities.`,
+    url: "/tools/",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "All Tools | StudentKit",
+    description: `Explore all ${TOOLS.length} free browser-based student utilities.`,
+  },
 };
 
 export default function AllToolsPage() {

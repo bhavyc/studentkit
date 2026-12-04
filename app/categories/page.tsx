@@ -9,6 +9,17 @@ export const metadata: Metadata = {
   description:
     "Browse StudentKit tools organized into 7 academic categories: PDF Tools, Study Tools, Assignment Tools, Academic Calculators, Productivity Tools, Citation Tools, and Student Utilities.",
   alternates: { canonical: "/categories/" },
+  openGraph: {
+    title: "Tool Categories | StudentKit",
+    description: "Browse StudentKit tools organized into 7 academic categories.",
+    url: "/categories/",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tool Categories | StudentKit",
+    description: "Browse StudentKit tools organized into 7 academic categories.",
+  },
 };
 
 export default function CategoriesIndexPage() {

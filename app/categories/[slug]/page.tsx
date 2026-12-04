@@ -9,6 +9,7 @@ import {
   getCategoryBySlug,
   getToolsByCategory,
 } from "@/lib/tools-registry";
+import { absoluteUrl } from "@/lib/site-config";
 
 export function generateStaticParams() {
   return CATEGORIES.map((cat) => ({ slug: cat.slug }));
@@ -29,6 +30,13 @@ export async function generateMetadata({
     description: category.description,
     alternates: { canonical: `/categories/${category.slug}/` },
     openGraph: {
+      title: `${category.name} | StudentKit`,
+      description: category.description,
+      url: absoluteUrl(`/categories/${category.slug}/`),
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
       title: `${category.name} | StudentKit`,
       description: category.description,
     },

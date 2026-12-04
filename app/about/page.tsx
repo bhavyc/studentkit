@@ -9,6 +9,19 @@ export const metadata: Metadata = {
   description:
     "Learn how StudentKit keeps your PDFs, notes, grades, and schedules 100% private inside your browser without accounts or external servers.",
   alternates: { canonical: "/about/" },
+  openGraph: {
+    title: "About & Privacy | StudentKit",
+    description:
+      "Learn how StudentKit keeps your PDFs, notes, grades, and schedules 100% private inside your browser.",
+    url: "/about/",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About & Privacy | StudentKit",
+    description:
+      "Learn how StudentKit keeps your PDFs, notes, grades, and schedules 100% private inside your browser.",
+  },
 };
 
 export default function AboutPage() {

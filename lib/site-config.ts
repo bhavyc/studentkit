@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   tagline: "Everything Students Need. One Free Platform.",
   description:
     "Free, privacy-first student productivity platform with 30+ browser-based tools for PDFs, studying, assignments, academic calculators, study planning, and citations.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://studentkit.pages.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://studentkit.toolskits.workers.dev",
   author: "StudentKit",
   email: "privacy@studentkit.app",
 };
