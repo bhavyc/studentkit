@@ -54,6 +54,9 @@ export const metadata: Metadata = {
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
     description: SITE_CONFIG.description,
   },
+  verification: {
+    google: "_WmFqOhj4R4FNTRalfB3-fNubJaTTmDvvfuzTJ6l34s",
+  },
 };
 
 const themeInitScript = `
