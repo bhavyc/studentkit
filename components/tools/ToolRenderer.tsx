@@ -1,0 +1,218 @@
+"use client";
+
+import dynamic from "next/dynamic";
+
+const LoadingPane = () => (
+  <div className="flex min-h-48 items-center justify-center text-sm text-zinc-500">
+    Loading tool workspace...
+  </div>
+);
+
+const MergePdfTool = dynamic(
+  () => import("@/components/tools/pdf/MergePdfTool").then((m) => m.MergePdfTool),
+  { loading: LoadingPane }
+);
+const SplitPdfTool = dynamic(
+  () => import("@/components/tools/pdf/SplitPdfTool").then((m) => m.SplitPdfTool),
+  { loading: LoadingPane }
+);
+const CompressPdfTool = dynamic(
+  () => import("@/components/tools/pdf/CompressPdfTool").then((m) => m.CompressPdfTool),
+  { loading: LoadingPane }
+);
+const RotatePdfTool = dynamic(
+  () => import("@/components/tools/pdf/RotatePdfTool").then((m) => m.RotatePdfTool),
+  { loading: LoadingPane }
+);
+const PdfToJpgTool = dynamic(
+  () => import("@/components/tools/pdf/PdfToJpgTool").then((m) => m.PdfToJpgTool),
+  { loading: LoadingPane }
+);
+const JpgToPdfTool = dynamic(
+  () => import("@/components/tools/pdf/JpgToPdfTool").then((m) => m.JpgToPdfTool),
+  { loading: LoadingPane }
+);
+const ExtractPdfPagesTool = dynamic(
+  () => import("@/components/tools/pdf/ExtractPdfPagesTool").then((m) => m.ExtractPdfPagesTool),
+  { loading: LoadingPane }
+);
+const DeletePdfPagesTool = dynamic(
+  () => import("@/components/tools/pdf/DeletePdfPagesTool").then((m) => m.DeletePdfPagesTool),
+  { loading: LoadingPane }
+);
+
+const WordCounterTool = dynamic(
+  () => import("@/components/tools/study/WordCounterTool").then((m) => m.WordCounterTool),
+  { loading: LoadingPane }
+);
+const CharacterCounterTool = dynamic(
+  () => import("@/components/tools/study/CharacterCounterTool").then((m) => m.CharacterCounterTool),
+  { loading: LoadingPane }
+);
+const NotesFormatterTool = dynamic(
+  () => import("@/components/tools/study/NotesFormatterTool").then((m) => m.NotesFormatterTool),
+  { loading: LoadingPane }
+);
+const MarkdownToPdfTool = dynamic(
+  () => import("@/components/tools/study/MarkdownToPdfTool").then((m) => m.MarkdownToPdfTool),
+  { loading: LoadingPane }
+);
+const FlashcardMakerTool = dynamic(
+  () => import("@/components/tools/study/FlashcardMakerTool").then((m) => m.FlashcardMakerTool),
+  { loading: LoadingPane }
+);
+const QuizMakerTool = dynamic(
+  () => import("@/components/tools/study/QuizMakerTool").then((m) => m.QuizMakerTool),
+  { loading: LoadingPane }
+);
+const PomodoroTimerTool = dynamic(
+  () => import("@/components/tools/study/PomodoroTimerTool").then((m) => m.PomodoroTimerTool),
+  { loading: LoadingPane }
+);
+
+const AssignmentCoverTool = dynamic(
+  () => import("@/components/tools/assignment/AssignmentCoverTool").then((m) => m.AssignmentCoverTool),
+  { loading: LoadingPane }
+);
+const ProjectCoverTool = dynamic(
+  () => import("@/components/tools/assignment/ProjectCoverTool").then((m) => m.ProjectCoverTool),
+  { loading: LoadingPane }
+);
+const CertificateGeneratorTool = dynamic(
+  () => import("@/components/tools/assignment/CertificateGeneratorTool").then((m) => m.CertificateGeneratorTool),
+  { loading: LoadingPane }
+);
+const AcknowledgementGeneratorTool = dynamic(
+  () => import("@/components/tools/assignment/AcknowledgementGeneratorTool").then((m) => m.AcknowledgementGeneratorTool),
+  { loading: LoadingPane }
+);
+
+const CgpaCalculatorTool = dynamic(
+  () => import("@/components/tools/calculators/CgpaCalculatorTool").then((m) => m.CgpaCalculatorTool),
+  { loading: LoadingPane }
+);
+const SgpaCalculatorTool = dynamic(
+  () => import("@/components/tools/calculators/SgpaCalculatorTool").then((m) => m.SgpaCalculatorTool),
+  { loading: LoadingPane }
+);
+const PercentageCalculatorTool = dynamic(
+  () => import("@/components/tools/calculators/PercentageCalculatorTool").then((m) => m.PercentageCalculatorTool),
+  { loading: LoadingPane }
+);
+const AttendanceCalculatorTool = dynamic(
+  () => import("@/components/tools/calculators/AttendanceCalculatorTool").then((m) => m.AttendanceCalculatorTool),
+  { loading: LoadingPane }
+);
+const RequiredAttendanceCalculatorTool = dynamic(
+  () => import("@/components/tools/calculators/RequiredAttendanceCalculatorTool").then((m) => m.RequiredAttendanceCalculatorTool),
+  { loading: LoadingPane }
+);
+const GpaToPercentageTool = dynamic(
+  () => import("@/components/tools/calculators/GpaToPercentageTool").then((m) => m.GpaToPercentageTool),
+  { loading: LoadingPane }
+);
+
+const TimetableMakerTool = dynamic(
+  () => import("@/components/tools/productivity/TimetableMakerTool").then((m) => m.TimetableMakerTool),
+  { loading: LoadingPane }
+);
+const ExamCountdownTool = dynamic(
+  () => import("@/components/tools/productivity/ExamCountdownTool").then((m) => m.ExamCountdownTool),
+  { loading: LoadingPane }
+);
+const DailyStudyPlannerTool = dynamic(
+  () => import("@/components/tools/productivity/DailyStudyPlannerTool").then((m) => m.DailyStudyPlannerTool),
+  { loading: LoadingPane }
+);
+
+const CitationGeneratorTool = dynamic(
+  () => import("@/components/tools/citation/CitationGeneratorTool").then((m) => m.CitationGeneratorTool),
+  { loading: LoadingPane }
+);
+
+const QrCodeGeneratorTool = dynamic(
+  () => import("@/components/tools/utilities/QrCodeGeneratorTool").then((m) => m.QrCodeGeneratorTool),
+  { loading: LoadingPane }
+);
+const UnitConverterTool = dynamic(
+  () => import("@/components/tools/utilities/UnitConverterTool").then((m) => m.UnitConverterTool),
+  { loading: LoadingPane }
+);
+
+export function ToolRenderer({ slug }: { slug: string }) {
+  switch (slug) {
+    case "merge-pdf":
+      return <MergePdfTool />;
+    case "split-pdf":
+      return <SplitPdfTool />;
+    case "compress-pdf":
+      return <CompressPdfTool />;
+    case "rotate-pdf":
+      return <RotatePdfTool />;
+    case "pdf-to-jpg":
+      return <PdfToJpgTool />;
+    case "jpg-to-pdf":
+      return <JpgToPdfTool />;
+    case "extract-pdf-pages":
+      return <ExtractPdfPagesTool />;
+    case "delete-pdf-pages":
+      return <DeletePdfPagesTool />;
+
+    case "word-counter":
+      return <WordCounterTool />;
+    case "character-counter":
+      return <CharacterCounterTool />;
+    case "notes-formatter":
+      return <NotesFormatterTool />;
+    case "markdown-to-pdf":
+      return <MarkdownToPdfTool />;
+    case "flashcard-maker":
+      return <FlashcardMakerTool />;
+    case "quiz-maker":
+      return <QuizMakerTool />;
+    case "pomodoro-timer":
+      return <PomodoroTimerTool />;
+
+    case "assignment-cover-page":
+      return <AssignmentCoverTool />;
+    case "project-report-cover":
+      return <ProjectCoverTool />;
+    case "certificate-generator":
+      return <CertificateGeneratorTool />;
+    case "acknowledgement-generator":
+      return <AcknowledgementGeneratorTool />;
+
+    case "cgpa-calculator":
+      return <CgpaCalculatorTool />;
+    case "sgpa-calculator":
+      return <SgpaCalculatorTool />;
+    case "percentage-calculator":
+      return <PercentageCalculatorTool />;
+    case "attendance-calculator":
+      return <AttendanceCalculatorTool />;
+    case "required-attendance-calculator":
+      return <RequiredAttendanceCalculatorTool />;
+    case "gpa-to-percentage":
+      return <GpaToPercentageTool />;
+
+    case "timetable-maker":
+      return <TimetableMakerTool />;
+    case "exam-countdown":
+      return <ExamCountdownTool />;
+    case "daily-study-planner":
+      return <DailyStudyPlannerTool />;
+
+    case "apa-citation-generator":
+      return <CitationGeneratorTool defaultStyle="apa" />;
+    case "mla-citation-generator":
+      return <CitationGeneratorTool defaultStyle="mla" />;
+
+    case "qr-code-generator":
+      return <QrCodeGeneratorTool />;
+    case "unit-converter":
+      return <UnitConverterTool />;
+
+    default:
+      return null;
+  }
+}

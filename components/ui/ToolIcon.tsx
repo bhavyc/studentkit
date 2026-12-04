@@ -1,0 +1,80 @@
+import {
+  AlignLeft,
+  ArrowLeftRight,
+  Award,
+  BookMarked,
+  BookOpenCheck,
+  Calculator,
+  CalendarCheck,
+  CalendarRange,
+  CheckSquare,
+  FileCode,
+  FileImage,
+  FileMinus,
+  FileOutput,
+  FileStack,
+  FileText,
+  FolderKanban,
+  GraduationCap,
+  HeartHandshake,
+  Hourglass,
+  Image as ImageIcon,
+  Layers,
+  ListTodo,
+  Minimize2,
+  Percent,
+  QrCode,
+  Quote,
+  RotateCw,
+  Scale,
+  Scissors,
+  Target,
+  Timer,
+  Type,
+  type LucideProps,
+} from "lucide-react";
+import type { ToolIconName } from "@/lib/tools-registry";
+
+const ICON_MAP: Record<ToolIconName, React.ComponentType<LucideProps>> = {
+  FileStack,
+  Scissors,
+  Minimize2,
+  RotateCw,
+  Image: ImageIcon,
+  FileImage,
+  FileOutput,
+  FileMinus,
+  FileText,
+  Type,
+  AlignLeft,
+  FileCode,
+  Layers,
+  CheckSquare,
+  Timer,
+  BookOpenCheck,
+  FolderKanban,
+  Award,
+  HeartHandshake,
+  Calculator,
+  GraduationCap,
+  Percent,
+  CalendarCheck,
+  Target,
+  ArrowLeftRight,
+  CalendarRange,
+  Hourglass,
+  ListTodo,
+  Quote,
+  BookMarked,
+  QrCode,
+  Scale,
+};
+
+interface ToolIconProps extends LucideProps {
+  name: ToolIconName;
+}
+
+export function ToolIcon({ name, ...props }: ToolIconProps) {
+  const Icon = ICON_MAP[name] ?? FileText;
+  return <Icon {...props} />;
+}
