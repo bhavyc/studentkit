@@ -305,9 +305,9 @@ export function ProjectCoverTool() {
               >
                 {data.projectType || "PROJECT REPORT"}
               </p>
-              <h3 className="mt-3 text-base font-bold leading-snug text-zinc-950">
+              <p className="mt-3 text-base font-bold leading-snug text-zinc-950">
                 {data.projectTitle || "Project Title"}
-              </h3>
+              </p>
               {data.subtitle && (
                 <p className="mt-1.5 text-[11px] italic text-zinc-500">
                   {data.subtitle}

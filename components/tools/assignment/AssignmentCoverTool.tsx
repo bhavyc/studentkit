@@ -275,9 +275,9 @@ export function AssignmentCoverTool() {
               >
                 {[data.courseCode, data.courseName].filter(Boolean).join(" — ")}
               </p>
-              <h3 className="mt-2 text-lg font-bold leading-snug text-zinc-950">
+              <p className="mt-2 text-lg font-bold leading-snug text-zinc-950">
                 {data.assignmentTitle || "Assignment Title"}
-              </h3>
+              </p>
               {data.subtitle && (
                 <p className="mt-1.5 text-xs text-zinc-500">{data.subtitle}</p>
               )}

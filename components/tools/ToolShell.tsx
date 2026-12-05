@@ -10,6 +10,7 @@ import { recordRecentTool } from "@/lib/storage";
 import {
   getCategoryBySlug,
   getToolBySlug,
+  getToolSeo,
   type ToolDefinition,
 } from "@/lib/tools-registry";
 
@@ -20,6 +21,7 @@ interface ToolShellProps {
 
 export function ToolShell({ tool, children }: ToolShellProps) {
   const category = getCategoryBySlug(tool.category);
+  const seo = getToolSeo(tool);
   const relatedTools = tool.relatedSlugs
     .map((s) => getToolBySlug(s))
     .filter((t): t is ToolDefinition => Boolean(t));
@@ -93,10 +95,34 @@ export function ToolShell({ tool, children }: ToolShellProps) {
         </div>
       </section>
 
-      {/* Usage Instructions & FAQs */}
+      {/* Usage Instructions, Overview, Use Cases & FAQs */}
       <div className="grid gap-8 lg:grid-cols-12">
-        <section className="lg:col-span-5">
-          <div className="rounded-2xl border-[1.5px] border-zinc-950 bg-[#f3fce2] p-6 shadow-[4px_4px_0px_0px_#18181b] dark:border-zinc-700 dark:bg-[#141714] dark:shadow-none">
+        <div className="space-y-6 lg:col-span-5">
+          <section className="rounded-2xl border-[1.5px] border-zinc-950 bg-white p-6 shadow-[4px_4px_0px_0px_#18181b] dark:border-zinc-700 dark:bg-[#121218] dark:shadow-none">
+            <h2 className="font-display text-base font-bold text-zinc-950 dark:text-zinc-50">
+              About {tool.shortTitle}
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {seo.overview}
+            </p>
+            {seo.useCases.length > 0 && (
+              <div className="mt-5 border-t border-dashed border-zinc-200 pt-4 dark:border-zinc-800">
+                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-lime-300">
+                  Common Use Cases
+                </h3>
+                <ul className="mt-2.5 space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
+                  {seo.useCases.map((uc) => (
+                    <li key={uc} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600 dark:bg-lime-300" />
+                      <span className="leading-relaxed">{uc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+
+          <section className="rounded-2xl border-[1.5px] border-zinc-950 bg-[#f3fce2] p-6 shadow-[4px_4px_0px_0px_#18181b] dark:border-zinc-700 dark:bg-[#141714] dark:shadow-none">
             <h2 className="font-display text-base font-bold text-zinc-950 dark:text-lime-300">
               How to Use {tool.shortTitle}
             </h2>
@@ -110,15 +136,15 @@ export function ToolShell({ tool, children }: ToolShellProps) {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
+          </section>
+        </div>
 
         <section className="lg:col-span-7">
           <h2 className="mb-4 font-display text-base font-bold text-zinc-950 dark:text-zinc-50">
-            Quick Answers
+            Frequently Asked Questions
           </h2>
           <div className="space-y-3">
-            {tool.faqs.map((faq) => (
+            {seo.faqs.map((faq) => (
               <details
                 key={faq.q}
                 className="tactile-card group rounded-2xl bg-white p-4 dark:bg-[#121218]"

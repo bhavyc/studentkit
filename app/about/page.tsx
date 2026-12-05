@@ -3,30 +3,44 @@ import Link from "next/link";
 import { CheckCircle2, HardDrive, Lock, ShieldCheck } from "lucide-react";
 import { ClearDataCard } from "@/components/ClearDataCard";
 import { TOOLS } from "@/lib/tools-registry";
+import { absoluteUrl } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "About & Privacy",
+  title: "About StudentKit & Browser-Only Privacy Model",
   description:
-    "Learn how StudentKit keeps your PDFs, notes, grades, and schedules 100% private inside your browser without accounts or external servers.",
+    "Learn how StudentKit processes PDFs, notes, cover pages, grades, and schedules 100% locally in your browser with zero accounts or file uploads.",
   alternates: { canonical: "/about/" },
   openGraph: {
-    title: "About & Privacy | StudentKit",
+    title: "About StudentKit & Browser-Only Privacy Model | StudentKit",
     description:
       "Learn how StudentKit keeps your PDFs, notes, grades, and schedules 100% private inside your browser.",
-    url: "/about/",
+    url: absoluteUrl("/about/"),
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "About & Privacy | StudentKit",
+    title: "About StudentKit & Browser-Only Privacy Model | StudentKit",
     description:
       "Learn how StudentKit keeps your PDFs, notes, grades, and schedules 100% private inside your browser.",
   },
 };
 
 export default function AboutPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "About & Privacy", item: absoluteUrl("/about/") },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="space-y-4">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300">
           <ShieldCheck className="h-3.5 w-3.5" />

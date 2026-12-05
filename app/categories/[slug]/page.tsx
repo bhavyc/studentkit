@@ -25,20 +25,24 @@ export async function generateMetadata({
   if (!category) {
     return { title: "Category Not Found" };
   }
+  const tools = getToolsByCategory(category.slug);
+  const fullDesc = `${category.description} Includes ${tools.length} free browser tools with zero login or uploads.`;
+  const seoTitle = `${category.name} — Free Browser Tools`;
+
   return {
-    title: `${category.name} — Free Student Tools`,
-    description: category.description,
+    title: seoTitle,
+    description: fullDesc.slice(0, 160),
     alternates: { canonical: `/categories/${category.slug}/` },
     openGraph: {
-      title: `${category.name} | StudentKit`,
-      description: category.description,
+      title: `${seoTitle} | StudentKit`,
+      description: fullDesc.slice(0, 160),
       url: absoluteUrl(`/categories/${category.slug}/`),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${category.name} | StudentKit`,
-      description: category.description,
+      title: `${seoTitle} | StudentKit`,
+      description: fullDesc.slice(0, 160),
     },
   };
 }
@@ -56,8 +60,39 @@ export default async function CategoryDetailPage({
 
   const tools = getToolsByCategory(category.slug);
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Categories", item: absoluteUrl("/categories/") },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: category.name,
+        item: absoluteUrl(`/categories/${category.slug}/`),
+      },
+    ],
+  };
+
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: category.name,
+    description: category.description,
+    url: absoluteUrl(`/categories/${category.slug}/`),
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+      />
       <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
         <Link href="/" className="hover:text-zinc-900 dark:hover:text-zinc-100">
           Home
@@ -93,6 +128,7 @@ export default async function CategoryDetailPage({
         </span>
       </div>
 
+      <h2 className="sr-only">Tools in {category.name}</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {tools.map((tool) => (
           <ToolCard key={tool.slug} tool={tool} />

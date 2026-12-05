@@ -1074,3 +1074,23 @@ export function searchTools(query: string): ToolDefinition[] {
     );
   });
 }
+
+import { TOOL_SEO_DATA, type ToolSeoContent } from "@/lib/tools-seo-data";
+
+export function getToolSeo(tool: ToolDefinition): ToolSeoContent & { faqs: ToolFAQ[] } {
+  const extra = TOOL_SEO_DATA[tool.slug];
+  if (!extra) {
+    return {
+      seoTitle: tool.title,
+      metaDescription: tool.description,
+      overview: tool.description,
+      useCases: [],
+      extraFaqs: [],
+      faqs: tool.faqs,
+    };
+  }
+  return {
+    ...extra,
+    faqs: [...tool.faqs, ...extra.extraFaqs],
+  };
+}

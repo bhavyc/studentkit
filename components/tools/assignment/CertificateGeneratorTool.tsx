@@ -54,9 +54,9 @@ export function CertificateGeneratorTool() {
               >
                 {data.organization || "ORGANIZATION"}
               </p>
-              <h3 className="mt-2 text-lg font-bold uppercase tracking-wide text-zinc-950 sm:text-2xl">
+              <p className="mt-2 text-lg font-bold uppercase tracking-wide text-zinc-950 sm:text-2xl">
                 {data.certType || "Certificate"}
-              </h3>
+              </p>
               <div
                 className="mx-auto mt-2 h-0.5 w-24"
                 style={{ backgroundColor: borderColor }}

@@ -28,7 +28,8 @@ export const metadata: Metadata = {
     default: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
-  description: SITE_CONFIG.description,
+  description:
+    "Free privacy-first browser utility platform with 32 local tools for PDFs, study notes, cover pages, GPA calculators, schedules, and APA/MLA citations.",
   keywords: [
     "student tools",
     "free pdf tools",
@@ -46,14 +47,16 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_CONFIG.name,
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
-    description: SITE_CONFIG.description,
+    description:
+    "Free privacy-first browser utility platform with 32 local tools for PDFs, study notes, cover pages, GPA calculators, schedules, and APA/MLA citations.",
     url: SITE_CONFIG.url,
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "StudentKit — Free All-in-One Student Utility Platform" }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
-    description: SITE_CONFIG.description,
+    description:
+    "Free privacy-first browser utility platform with 32 local tools for PDFs, study notes, cover pages, GPA calculators, schedules, and APA/MLA citations.",
     images: ["/og-image.jpg"],
   },
   verification: {

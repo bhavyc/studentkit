@@ -3,7 +3,12 @@ import { notFound } from "next/navigation";
 import { ToolShell } from "@/components/tools/ToolShell";
 import { ToolRenderer } from "@/components/tools/ToolRenderer";
 import { absoluteUrl } from "@/lib/site-config";
-import { getCategoryBySlug, getToolBySlug, TOOLS } from "@/lib/tools-registry";
+import {
+  getCategoryBySlug,
+  getToolBySlug,
+  getToolSeo,
+  TOOLS,
+} from "@/lib/tools-registry";
 
 export function generateStaticParams() {
   return TOOLS.map((tool) => ({ slug: tool.slug }));
@@ -19,24 +24,25 @@ export async function generateMetadata({
   if (!tool) {
     return { title: "Tool Not Found" };
   }
+  const seo = getToolSeo(tool);
 
   return {
-    title: `${tool.title} — Free Online Student Tool`,
-    description: tool.description,
+    title: seo.seoTitle,
+    description: seo.metaDescription,
     keywords: tool.keywords,
     alternates: {
       canonical: `/tools/${tool.slug}/`,
     },
     openGraph: {
-      title: `${tool.title} | StudentKit`,
-      description: tool.description,
+      title: `${seo.seoTitle} | StudentKit`,
+      description: seo.metaDescription,
       url: absoluteUrl(`/tools/${tool.slug}/`),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${tool.title} | StudentKit`,
-      description: tool.description,
+      title: `${seo.seoTitle} | StudentKit`,
+      description: seo.metaDescription,
     },
   };
 }
@@ -53,15 +59,16 @@ export default async function ToolPage({
   }
 
   const category = getCategoryBySlug(tool.category);
+  const seo = getToolSeo(tool);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: tool.title,
-    applicationCategory: "EducationalApplication",
-    operatingSystem: "Web",
-    url: absoluteUrl(`/tools/${tool.slug}`),
-    description: tool.description,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    url: absoluteUrl(`/tools/${tool.slug}/`),
+    description: seo.metaDescription,
     offers: {
       "@type": "Offer",
       price: "0",
@@ -72,7 +79,7 @@ export default async function ToolPage({
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: tool.faqs.map((f) => ({
+    mainEntity: seo.faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: {

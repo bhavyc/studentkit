@@ -3,28 +3,44 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import { CATEGORIES, getToolsByCategory } from "@/lib/tools-registry";
+import { absoluteUrl } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Tool Categories",
+  title: "7 Free Student & Productivity Tool Categories",
   description:
-    "Browse StudentKit tools organized into 7 academic categories: PDF Tools, Study Tools, Assignment Tools, Academic Calculators, Productivity Tools, Citation Tools, and Student Utilities.",
+    "Browse 32 free browser tools organized across 7 categories: PDF Tools, Study Tools, Assignment Generators, Academic Calculators, Planners, and Citations.",
   alternates: { canonical: "/categories/" },
   openGraph: {
-    title: "Tool Categories | StudentKit",
-    description: "Browse StudentKit tools organized into 7 academic categories.",
-    url: "/categories/",
+    title: "7 Free Student & Productivity Tool Categories | StudentKit",
+    description:
+      "Browse 32 free browser tools organized across 7 categories for PDFs, studying, assignments, calculators, and citations.",
+    url: absoluteUrl("/categories/"),
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tool Categories | StudentKit",
-    description: "Browse StudentKit tools organized into 7 academic categories.",
+    title: "7 Free Student & Productivity Tool Categories | StudentKit",
+    description:
+      "Browse 32 free browser tools organized across 7 categories for PDFs, studying, assignments, calculators, and citations.",
   },
 };
 
 export default function CategoriesIndexPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Categories", item: absoluteUrl("/categories/") },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="mb-10 max-w-2xl">
         <h1 className="text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
           Categories

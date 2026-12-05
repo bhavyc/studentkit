@@ -1,0 +1,583 @@
+import type { ToolFAQ } from "@/lib/tools-registry";
+
+export interface ToolSeoContent {
+  seoTitle: string; // Combined with " | StudentKit" (+13 chars) -> target 50-60 chars total
+  metaDescription: string; // Target 140-160 chars
+  overview: string;
+  useCases: string[];
+  extraFaqs: ToolFAQ[];
+}
+
+export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
+  "merge-pdf": {
+    seoTitle: "Merge PDF Online Free — Combine PDF Files",
+    metaDescription:
+      "Merge multiple PDF files into one document in any order directly in your browser. Free, fast, no signup, and zero server file uploads.",
+    overview:
+      "StudentKit Merge PDF joins two or more PDF documents into a single ordered PDF directly inside your browser using pdf-lib. You can rearrange files before merging, keep vector text selectable, and download immediately without sending sensitive files online.",
+    useCases: [
+      "Attach a generated assignment cover page to the front of your exported report PDF.",
+      "Combine separate lecture slide handouts into one printable study packet before finals.",
+      "Bundle scanned lab worksheets, resumes, and certificates into a single portal submission.",
+    ],
+    extraFaqs: [],
+  },
+  "split-pdf": {
+    seoTitle: "Split PDF Online Free — Extract Page Ranges",
+    metaDescription:
+      "Split a multi-page PDF into single pages, fixed page chunks, or custom ranges right in your browser. Export individual PDFs or download as a ZIP.",
+    overview:
+      "Split PDF divides large textbooks, course packs, or multi-chapter PDFs into smaller standalone files locally in your browser. Choose single-page splitting, fixed chunk intervals, or custom comma-separated ranges and save them individually or in one ZIP archive.",
+    useCases: [
+      "Separate individual textbook chapters from a full-course PDF for offline tablet reading.",
+      "Split a multi-student scanned lab packet into one PDF per group member.",
+      "Break oversized study guides into smaller page batches for faster printing.",
+    ],
+    extraFaqs: [
+      {
+        q: "Does splitting a PDF degrade text or image sharpness?",
+        a: "No. Pages are copied structurally into new PDF files without rasterizing or compressing existing vector text.",
+      },
+    ],
+  },
+  "compress-pdf": {
+    seoTitle: "Compress PDF Online Free — Reduce File Size",
+    metaDescription:
+      "Shrink PDF file sizes for college portals and email attachments in your browser. Choose lossless optimization or adjustable scan compression.",
+    overview:
+      "Compress PDF helps you meet strict LMS, scholarship, and job-portal upload limits without uploading private files. Run lossless object-stream optimization to preserve selectable text, or switch to balanced/strong re-encoding to shrink heavy scanned PDFs.",
+    useCases: [
+      "Reduce scanned handwritten assignment PDFs below 2 MB or 5 MB university portal caps.",
+      "Optimize image-heavy presentation exports before attaching them to emails.",
+      "Trim redundant internal PDF object streams on typed reports while keeping crisp text.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I see the exact size reduction before downloading?",
+        a: "Yes. After compression finishes, StudentKit displays the original byte size, new file size, and percentage saved.",
+      },
+    ],
+  },
+  "rotate-pdf": {
+    seoTitle: "Rotate PDF Pages Free — Fix Scan Orientation",
+    metaDescription:
+      "Rotate all pages or specific PDF page ranges by 90, 180, or 270 degrees directly in your browser. Lossless, instant, and 100% private.",
+    overview:
+      "Rotate PDF fixes upside-down or sideways scanned pages by updating page rotation metadata losslessly inside your browser. Apply rotations across the entire document or target only specific page numbers and ranges.",
+    useCases: [
+      "Fix sideways phone-camera scans of handwritten homework sheets before grading.",
+      "Correct mixed portrait and landscape tables inside a multi-page lab report.",
+      "Rotate single appendix diagrams without altering the rest of your document.",
+    ],
+    extraFaqs: [
+      {
+        q: "Are my orientation changes permanent in the downloaded file?",
+        a: "Yes. The exported PDF embeds the updated rotation angle directly on each selected page.",
+      },
+    ],
+  },
+  "pdf-to-jpg": {
+    seoTitle: "PDF to JPG Converter Free — Export Pages",
+    metaDescription:
+      "Convert PDF pages into crisp JPG images locally in your browser with custom scale and JPEG quality. Download single images or all pages as ZIP.",
+    overview:
+      "PDF to JPG uses PDF.js in your browser to render PDF pages onto an HTML5 canvas and export clean JPEG images without uploading documents to external servers. Adjust output resolution (1x to 2x), JPEG quality, and optional page ranges.",
+    useCases: [
+      "Turn lecture slide PDFs into JPG images for embedding into Notion, Anki, or notes.",
+      "Convert individual syllabus pages or diagrams into shareable images for study groups.",
+      "Extract high-resolution previews of portfolio pages for presentations.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I convert only specific pages instead of the whole PDF?",
+        a: "Yes. Switch Pages to Convert to Custom range and enter numbers like 1-3, 5.",
+      },
+    ],
+  },
+  "jpg-to-pdf": {
+    seoTitle: "JPG to PDF Converter Free — Images to PDF",
+    metaDescription:
+      "Convert JPG and PNG photos into a clean A4, US Letter, or full-bleed PDF directly in your browser. Reorder pages and customize margins offline.",
+    overview:
+      "JPG to PDF combines photographed notes, scanned worksheets, and PNG diagrams into a neat, submission-ready PDF document locally. Drag-reorder pages, choose uniform A4 or US Letter sizing with clean margins, and download instantly.",
+    useCases: [
+      "Turn phone photos of handwritten exam solutions into one clean A4 PDF upload.",
+      "Combine lab apparatus photos and circuit screenshots into a single report.",
+      "Convert PNG certificates or receipts into a standardized PDF bundle.",
+    ],
+    extraFaqs: [
+      {
+        q: "Are landscape and portrait photos handled automatically?",
+        a: "Yes. In A4 and US Letter modes, each page automatically adapts orientation to fit wide or tall images cleanly.",
+      },
+    ],
+  },
+  "extract-pdf-pages": {
+    seoTitle: "Extract PDF Pages Free — Save Subset PDF",
+    metaDescription:
+      "Extract specific pages or ranges from any PDF into a brand-new PDF document inside your browser. Click pages visually or type ranges.",
+    overview:
+      "Extract PDF Pages creates a clean new document containing only the pages you select from a larger PDF. Use the interactive page-number grid or type comma-separated ranges like 1, 4-7 to pull chapters, forms, or reference sheets privately.",
+    useCases: [
+      "Pull just the formula sheet or grading rubric out of a 50-page course syllabus.",
+      "Extract signed declaration pages or relevant research tables for citations.",
+      "Save only assigned reading pages from a larger textbook PDF.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I extract non-consecutive pages into one file?",
+        a: "Yes. Select any combination of individual pages and ranges, and they are combined into one clean PDF.",
+      },
+    ],
+  },
+  "delete-pdf-pages": {
+    seoTitle: "Delete PDF Pages Free — Remove Pages Fast",
+    metaDescription:
+      "Remove unwanted blank pages, extra slides, or cover sheets from any PDF directly in your browser. Fast, private, and free with no uploads.",
+    overview:
+      "Delete PDF Pages lets you strip blank scans, title sheets, or irrelevant sections from a PDF in seconds without server uploads. Mark pages visually or by range and download the trimmed document with remaining text preserved.",
+    useCases: [
+      "Remove accidental blank pages from scanned handwritten assignment submissions.",
+      "Strip filler or duplicate slides before printing lecture decks.",
+      "Delete old cover sheets before attaching a new university front page.",
+    ],
+    extraFaqs: [
+      {
+        q: "Is there a limit to how many pages I can remove?",
+        a: "You can remove any number of pages as long as at least one page remains in the output PDF.",
+      },
+    ],
+  },
+  "word-counter": {
+    seoTitle: "Word Counter Free — Essay & Reading Stats",
+    metaDescription:
+      "Count words, characters, sentences, paragraphs, reading time, and top keywords in real time inside your browser. Built for essays and reports.",
+    overview:
+      "Word Counter gives instant statistics for essays, lab abstracts, personal statements, and articles as you type or paste. Track word count, characters with and without spaces, sentence count, paragraph count, reading/speaking duration, and top repeated keywords.",
+    useCases: [
+      "Verify essay and research paper word counts against strict syllabus minimums and maximums.",
+      "Estimate presentation speaking time before classroom speeches or project defenses.",
+      "Spot overused words using the automatic keyword frequency list.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I export my counted text after editing?",
+        a: "Yes. Use Copy Text for one-click clipboard copy or Export .txt to save a local text file.",
+      },
+    ],
+  },
+  "character-counter": {
+    seoTitle: "Character Counter Free — Track Text Limits",
+    metaDescription:
+      "Count characters with and without spaces, UTF-8 bytes, words, and lines with live target limit bars for applications, abstracts, and bios.",
+    overview:
+      "Character Counter helps you hit strict character caps on scholarship portals, university applications, abstracts, and social profiles. Set any custom character limit, toggle whether spaces count, and clean casing or extra whitespace in one click.",
+    useCases: [
+      "Stay within 250, 500, or 1,500-character limits on college and scholarship forms.",
+      "Check abstract lengths where spaces are excluded or counted separately.",
+      "Measure UTF-8 byte lengths and clean extra spacing before pasting into forms.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I set my own custom character limit?",
+        a: "Yes. Type any target number into the Target Limit box or tap a quick preset like 280, 500, or 1500.",
+      },
+    ],
+  },
+  "notes-formatter": {
+    seoTitle: "Notes Formatter Free — Clean Messy Notes",
+    metaDescription:
+      "Clean copied PDF text and messy lecture notes in one click: unwrap broken line breaks, normalize bullets, deduplicate lines, and export Markdown.",
+    overview:
+      "Notes Formatter transforms messy text copied from PDFs, slides, and lecture transcripts into clean, readable study notes. Toggle automatic rules to unwrap broken PDF lines, standardize bullet points, remove duplicate lines, and fix capitalization.",
+    useCases: [
+      "Fix awkward mid-sentence line breaks when copying paragraphs out of academic PDFs.",
+      "Standardize mixed bullet styles copied from multiple slide decks into clean Markdown.",
+      "Deduplicate repeated lines from raw lecture transcripts before exporting.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I download my cleaned notes as a Markdown file?",
+        a: "Yes. Click the .md button to save a formatted Markdown file or copy the output straight to your clipboard.",
+      },
+    ],
+  },
+  "markdown-to-pdf": {
+    seoTitle: "Markdown to PDF Converter Free — Study Notes",
+    metaDescription:
+      "Write or paste Markdown notes with live preview and export crisp, selectable-text PDF documents on A4 or US Letter directly in your browser.",
+    overview:
+      "Markdown to PDF turns clean Markdown revision sheets, README documentation, and study guides into sharp, multi-page PDF documents with selectable text. Customize the document title, A4 or US Letter paper size, font scale, and footer page numbers.",
+    useCases: [
+      "Export structured Markdown lecture summaries into printable PDF study guides.",
+      "Convert technical project documentation or code snippets into clean PDF handouts.",
+      "Generate formatted reading notes without opening heavy word processors.",
+    ],
+    extraFaqs: [
+      {
+        q: "Does Markdown to PDF support code blocks and tables?",
+        a: "Yes. Fenced code blocks, inline code, tables, blockquotes, ordered/unordered lists, and H1–H4 headings are all rendered cleanly.",
+      },
+    ],
+  },
+  "flashcard-maker": {
+    seoTitle: "Flashcard Maker Free — Study Decks Local",
+    metaDescription:
+      "Create active-recall flashcard decks, bulk import Question | Answer cards, flip with keyboard shortcuts, track mastery, and save locally.",
+    overview:
+      "Flashcard Maker lets you build custom active-recall study decks that stay saved inside your browser's LocalStorage. Add cards individually or bulk-import dozens of lines at once, flip cards using Spacebar, shuffle decks, and track mastered cards.",
+    useCases: [
+      "Memorize vocabulary, anatomy terms, formulas, and key dates using active recall.",
+      "Bulk-import Q&A revision lists from class notes in seconds.",
+      "Export decks as JSON to back up or share with classmates offline.",
+    ],
+    extraFaqs: [
+      {
+        q: "How do keyboard shortcuts work in Study Mode?",
+        a: "Press Spacebar or Enter on the card area to flip between question and answer.",
+      },
+    ],
+  },
+  "quiz-maker": {
+    seoTitle: "Quiz Maker Free — Build Practice MCQ Tests",
+    metaDescription:
+      "Create self-graded multiple-choice quizzes with answer explanations, take practice tests locally, track your score, and export JSON decks.",
+    overview:
+      "Quiz Maker helps you test your understanding before midterms and finals by turning your notes into interactive multiple-choice practice tests. Write 4-option questions with optional explanations, take graded quizzes, and review mistakes immediately.",
+    useCases: [
+      "Simulate exam conditions with self-written multiple-choice practice questions.",
+      "Include brief explanations on tricky concepts to reinforce why an option is right.",
+      "Export practice quizzes as JSON files to share across your study group.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I see which answers I missed after submitting?",
+        a: "Yes. Submitted quizzes highlight correct and incorrect choices side by side along with your custom explanations.",
+      },
+    ],
+  },
+  "pomodoro-timer": {
+    seoTitle: "Pomodoro Timer Free — Focus Study Sessions",
+    metaDescription:
+      "Boost study focus with a distraction-free Pomodoro timer featuring custom work/break durations, task labels, session tracking, and audio chime.",
+    overview:
+      "Pomodoro Timer keeps deep study and coding sessions structured with customizable Focus, Short Break, and Long Break intervals. Wall-clock timestamp tracking keeps the timer accurate across browser tabs, while completed focus blocks save locally.",
+    useCases: [
+      "Break intimidating exam revision marathons into manageable 25-minute focus sprints.",
+      "Customize 50/10 deep-work intervals for thesis writing or coding assignments.",
+      "Track how many completed study blocks you finished across the day.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I mute the end-of-session chime?",
+        a: "Yes. Toggle the speaker icon in the top-right corner of the timer workspace at any time.",
+      },
+    ],
+  },
+  "assignment-cover-page": {
+    seoTitle: "Assignment Cover Page Generator Free PDF",
+    metaDescription:
+      "Create formal university assignment cover pages with live A4 preview, multiple layouts, custom accent colors, and instant PDF download.",
+    overview:
+      "Assignment Cover Page Generator builds clean, print-ready front pages for college homework and lab submissions in seconds. Customize institution, department, course code, student ID, instructor, layout style, and download directly as a crisp PDF.",
+    useCases: [
+      "Generate uniform front pages for weekly college assignments and lab submissions.",
+      "Create a matching cover sheet and combine it with your report using Merge PDF.",
+      "Switch cleanly between A4 and US Letter layouts based on campus standards.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I change the cover page border and accent color?",
+        a: "Yes. Pick Modern Left Accent, Classic Framed, or Double Bordered Formal and set any hex accent color.",
+      },
+    ],
+  },
+  "project-report-cover": {
+    seoTitle: "Project Report Cover Generator Free PDF",
+    metaDescription:
+      "Design multi-member capstone, thesis, or semester project cover pages with supervisor details, live preview, and instant PDF download.",
+    overview:
+      "Project Report Cover Generator produces structured title pages tailored for team capstones, mini-projects, and semester dissertations. Add multiple team members with ID numbers, supervisor titles, degree info, and export as an A4 or Letter PDF.",
+    useCases: [
+      "Format clean cover pages for final-year engineering or science capstone reports.",
+      "List group project teammates and faculty supervisors neatly without fighting Word margins.",
+      "Standardize front-matter title pages across multi-part technical documentation.",
+    ],
+    extraFaqs: [
+      {
+        q: "How many team members can I add to the project cover?",
+        a: "You can dynamically add or remove as many student team members and IDs as your group requires.",
+      },
+    ],
+  },
+  "certificate-generator": {
+    seoTitle: "Certificate Generator Free — Download PDF",
+    metaDescription:
+      "Create polished landscape certificates for workshops, clubs, hackathons, and project reports with custom borders and instant PDF download.",
+    overview:
+      "Certificate Generator produces landscape A4 certificates ready for student clubs, campus workshops, event participation, or project report declaration pages. Customize border styles, recipient names, issue dates, serial IDs, and dual signatories.",
+    useCases: [
+      "Issue participation or completion certificates for college workshops and hackathons.",
+      "Generate formal project completion certificate pages for academic report bindings.",
+      "Create appreciation certificates for student volunteers and event organizers.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I leave the second signatory blank if only one signature is needed?",
+        a: "Yes. Clearing Signatory 2 hides that signature line cleanly in both the preview and downloaded PDF.",
+      },
+    ],
+  },
+  "acknowledgement-generator": {
+    seoTitle: "Acknowledgement Generator Free — Report PDF",
+    metaDescription:
+      "Draft formal project or thesis acknowledgement pages with selectable tone presets, editable text, signature block, and instant PDF export.",
+    overview:
+      "Acknowledgement Generator helps you write respectful, properly structured acknowledgement pages for project reports and theses. Pick Formal Academic, Concise, or Research tone presets, customize every sentence in the editor, and export a formatted PDF.",
+    useCases: [
+      "Draft thank-you pages crediting project guides, HODs, and teammates in semester reports.",
+      "Generate a clean acknowledgement section for bachelor's or master's thesis submissions.",
+      "Copy polished acknowledgement text straight into Google Docs or Word.",
+    ],
+    extraFaqs: [
+      {
+        q: "Are my edits kept if I adjust fields without regenerating?",
+        a: "Yes. Your text in the Editable Acknowledgement Body stays untouched until you click Regenerate Draft or switch tones.",
+      },
+    ],
+  },
+  "cgpa-calculator": {
+    seoTitle: "CGPA Calculator Free — 4.0, 10.0 & Custom",
+    metaDescription:
+      "Calculate cumulative GPA across semesters with configurable 10.0, US 4.0, 5.0, or custom scales. Automatic LocalStorage saving and summary copy.",
+    overview:
+      "CGPA Calculator computes your credit-weighted Cumulative Grade Point Average across multiple terms without assuming one fixed grading system. Switch between 10-point, US 4.0, 5.0, or custom max scales and view total credits plus estimated percentage.",
+    useCases: [
+      "Track cumulative GPA after each semester's results are released.",
+      "Simulate what SGPA you need in upcoming semesters to raise your overall CGPA.",
+      "Copy a clean GPA and credit summary for internship or graduate applications.",
+    ],
+    extraFaqs: [
+      {
+        q: "Does it save my semester rows if I refresh the page?",
+        a: "Yes. Your semesters, credits, and selected scale are automatically saved locally in your browser.",
+      },
+    ],
+  },
+  "sgpa-calculator": {
+    seoTitle: "SGPA Calculator Free — Semester GPA Tool",
+    metaDescription:
+      "Calculate Semester Grade Point Average (SGPA) by entering course credits and letter or numeric grades with editable grading scale points.",
+    overview:
+      "SGPA Calculator computes your single-semester Grade Point Average accurately from course credits and earned grades. Choose letter grades or direct numeric points, and customize every letter grade's point value to match your university's handbook.",
+    useCases: [
+      "Check your expected SGPA before official university transcripts are published.",
+      "Adapt letter-to-point tables (O, A+, A, B+, etc.) to match specific college regulations.",
+      "See how high-credit core courses impact your semester average compared to electives.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I add or remove courses dynamically?",
+        a: "Yes. Add as many courses as your semester includes or delete extra rows anytime.",
+      },
+    ],
+  },
+  "percentage-calculator": {
+    seoTitle: "Percentage Calculator Free — Marks & Score",
+    metaDescription:
+      "Calculate subject aggregate percentage, quick obtained-vs-total percentages, and percentage score change across exams accurately.",
+    overview:
+      "Percentage Calculator offers three focused modes for academic scoring: Subject Marks Aggregate across multiple papers, Quick Score Percentage for single tests, and Score Change Percentage to measure improvement between exams.",
+    useCases: [
+      "Compute overall aggregate percentage across 5 or 6 semester subjects with varied max marks.",
+      "Convert raw quiz or midterm scores into exact percentages immediately.",
+      "Measure percentage improvement from midterm to final exam scores.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can subjects have different maximum marks like 50, 75, and 100?",
+        a: "Yes. Each row accepts its own maximum marks and computes the true weighted aggregate percentage.",
+      },
+    ],
+  },
+  "attendance-calculator": {
+    seoTitle: "Attendance Calculator Free — Track 75% Rule",
+    metaDescription:
+      "Track subject-wise and combined college attendance percentages and instantly see how many classes you can safely miss or must attend.",
+    overview:
+      "Attendance Calculator monitors your per-subject and combined attendance against your college's minimum threshold (75%, 80%, 85%, or custom). It tells you immediately whether you have a safe skip buffer or how many consecutive classes you need to recover.",
+    useCases: [
+      "Monitor multiple lab and lecture courses in one place before end-semester eligibility checks.",
+      "Find out immediately if taking a day off keeps you safely above 75% attendance.",
+      "Check combined overall attendance across all enrolled courses.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I change the minimum required percentage from 75%?",
+        a: "Yes. Enter any threshold between 1% and 99% or pick quick presets for 75%, 80%, or 85%.",
+      },
+    ],
+  },
+  "required-attendance-calculator": {
+    seoTitle: "Required Attendance Calculator — Reach 75%",
+    metaDescription:
+      "Calculate exactly how many consecutive classes you must attend to hit 75%, 80%, or custom attendance targets—or how many you can skip.",
+    overview:
+      "Required Attendance Calculator solves exact attendance recovery and margin planning. Enter classes attended, total held, target percentage, and optional remaining classes in the term to learn how many classes in a row you need or your maximum reachable percentage.",
+    useCases: [
+      "Plan exact recovery streaks after missing lectures due to illness or travel.",
+      "Verify whether hitting an 80% attendance requirement is still mathematically possible this term.",
+      "Check how many upcoming classes you can miss safely once you are above target.",
+    ],
+    extraFaqs: [
+      {
+        q: "Do I have to enter remaining classes in the semester?",
+        a: "No, remaining classes are optional. Adding them lets the tool calculate your maximum possible final attendance.",
+      },
+    ],
+  },
+  "gpa-to-percentage": {
+    seoTitle: "GPA to Percentage Converter — 4.0 & 10.0",
+    metaDescription:
+      "Convert 4.0, 5.0, or 10.0 GPA/CGPA to percentage and back using transparent CBSE ×9.5, VTU, direct ×10, or custom university formulas.",
+    overview:
+      "GPA to Percentage Converter translates GPA or CGPA scores into percentages and reverses percentages back to GPA using explicit university conversion formulas. Choose CBSE/UGC ×9.5, VTU (CGPA − 0.75) × 10, US 4.0 linear, or define your own offset and multiplier.",
+    useCases: [
+      "Convert a 10-point CGPA into percentage using your board's official conversion formula.",
+      "Translate percentages into a 4.0 GPA estimate when checking international program criteria.",
+      "Enter a custom linear formula printed on the back of your university transcript.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I reverse-convert a percentage back into GPA?",
+        a: "Yes. Click the mode toggle button at the top to switch between GPA → Percentage and Percentage → GPA.",
+      },
+    ],
+  },
+  "timetable-maker": {
+    seoTitle: "Timetable Maker Free — Weekly Class Planner",
+    metaDescription:
+      "Build a color-coded Monday–Saturday college class timetable with times and room numbers. Auto-saved locally with clean print and JSON export.",
+    overview:
+      "Timetable Maker organizes your weekly lectures, labs, and seminars into a clean Monday–Saturday grid color-coded by subject. Your schedule persists automatically in LocalStorage, exports as JSON, and prints cleanly via your browser.",
+    useCases: [
+      "Set up a color-coded semester class schedule with room numbers at the start of term.",
+      "Print or save a clean weekly timetable PDF using the built-in Print button.",
+      "Export your timetable JSON to share with classmates taking the same section.",
+    ],
+    extraFaqs: [
+      {
+        q: "Are classes sorted by start time automatically?",
+        a: "Yes. Each weekday column automatically orders classes chronologically by start time.",
+      },
+    ],
+  },
+  "exam-countdown": {
+    seoTitle: "Exam Countdown Timer Free — Track Deadlines",
+    metaDescription:
+      "Track live day, hour, minute, and second countdowns for midterms, finals, and assignment deadlines, saved locally in your browser.",
+    overview:
+      "Exam Countdown keeps every upcoming midterm, final exam, and submission deadline sorted chronologically with live ticking day/hour/minute/second counters. Add room numbers or notes and keep everything saved in LocalStorage.",
+    useCases: [
+      "Track exact days remaining until final exam week or competitive entrance tests.",
+      "Keep project milestone and scholarship application deadlines visible in one place.",
+      "Prioritize revision time based on whichever exam is closest.",
+    ],
+    extraFaqs: [
+      {
+        q: "What happens after an exam date passes?",
+        a: "The card updates to show 'Date reached / completed' and can be deleted anytime with one click.",
+      },
+    ],
+  },
+  "daily-study-planner": {
+    seoTitle: "Daily Study Planner Free — Task & Time Log",
+    metaDescription:
+      "Organize daily study tasks with subject tags, time estimates, priority levels, and completion progress saved automatically in LocalStorage.",
+    overview:
+      "Daily Study Planner helps you structure each study day with subject tags, estimated minutes, priority labels, and scheduled time slots. Track completed vs. planned focus minutes and filter between All, Pending, and Done tasks.",
+    useCases: [
+      "Plan realistic daily study blocks before exams without over-scheduling.",
+      "Separate high-priority assignments from quick review tasks using priority tags.",
+      "Track total planned vs. completed study minutes across your day.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I clear completed tasks without deleting pending ones?",
+        a: "Yes. Click Clear Done to remove only checked-off tasks while keeping pending items.",
+      },
+    ],
+  },
+  "apa-citation-generator": {
+    seoTitle: "APA Citation Generator Free — APA 7th Style",
+    metaDescription:
+      "Generate accurate APA 7th edition references and in-text citations for websites, books, and journal articles with alphabetized list saving.",
+    overview:
+      "APA Citation Generator formats websites, books, and journal articles into APA 7th edition reference entries plus parenthetical and narrative in-text citations. Save multiple sources into a local alphabetized bibliography and copy all references at once.",
+    useCases: [
+      "Format APA 7th reference lists for psychology, nursing, and social science papers.",
+      "Generate multi-author citations automatically with correct '&' and 'et al.' rules.",
+      "Build and copy an alphabetized References section saved across browser sessions.",
+    ],
+    extraFaqs: [
+      {
+        q: "Does it format both parenthetical and narrative in-text citations?",
+        a: "Yes. Both styles—such as (Smith, 2025) and Smith (2025)—are displayed with individual copy buttons.",
+      },
+    ],
+  },
+  "mla-citation-generator": {
+    seoTitle: "MLA Citation Generator Free — MLA 9th Style",
+    metaDescription:
+      "Create accurate MLA 9th edition Works Cited entries and parenthetical citations for books, websites, and journals with local list saving.",
+    overview:
+      "MLA Citation Generator formats websites, books, and scholarly journals into clean MLA 9th edition Works Cited entries and in-text citations. Add multiple sources to build an alphabetized Works Cited list saved locally in your browser.",
+    useCases: [
+      "Format Works Cited entries for literature, humanities, and English composition essays.",
+      "Handle two-author and 3+ author ('et al.') rules automatically per MLA 9.",
+      "Include optional website access dates and journal volume/issue numbers cleanly.",
+    ],
+    extraFaqs: [
+      {
+        q: "How are dates formatted in MLA 9th edition?",
+        a: "ISO dates like 2025-09-14 are formatted automatically into standard MLA style such as 14 Sep. 2025.",
+      },
+    ],
+  },
+  "qr-code-generator": {
+    seoTitle: "QR Code Generator Free — PNG & SVG Offline",
+    metaDescription:
+      "Generate crisp offline QR codes for links, slides, Google Forms, and portfolios with custom colors and instant PNG or SVG download.",
+    overview:
+      "QR Code Generator creates clean, non-expiring QR codes locally in your browser without tracking redirects. Customize foreground and background colors, error correction levels, and export high-resolution PNG or infinitely sharp SVG vectors.",
+    useCases: [
+      "Put a scannable QR code on presentation slides linking to your demo or survey.",
+      "Embed a sharp vector SVG QR code on research posters linking to GitHub repos or papers.",
+      "Share study group invite links or portfolio URLs without shortened redirect links.",
+    ],
+    extraFaqs: [
+      {
+        q: "Which error correction level should I choose for slides?",
+        a: "Medium (15%) works well for clean screens; choose High (30%) if printing on textured paper or small badges.",
+      },
+    ],
+  },
+  "unit-converter": {
+    seoTitle: "Unit Converter Free — Length, Mass & Data",
+    metaDescription:
+      "Convert length, mass, temperature, data storage (KB vs KiB), time, and angles accurately for STEM homework and lab reports in your browser.",
+    overview:
+      "Academic & STEM Unit Converter performs fast, high-precision conversions across Length, Mass, Temperature, Data Storage (both decimal KB/MB/GB and binary KiB/MiB/GiB), Time, and Angles. View your target conversion plus every unit in the category simultaneously.",
+    useCases: [
+      "Verify SI and imperial unit conversions during physics, chemistry, and engineering labs.",
+      "Compare decimal storage units (GB) with binary memory sizes (GiB) in CS coursework.",
+      "Convert degrees to radians quickly without switching between separate calculators.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I swap From and To units in one click?",
+        a: "Yes. Click the swap arrow button between the From and To dropdowns to reverse the conversion.",
+      },
+    ],
+  },
+};
