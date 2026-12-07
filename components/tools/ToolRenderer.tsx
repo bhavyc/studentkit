@@ -40,6 +40,10 @@ const DeletePdfPagesTool = dynamic(
   () => import("@/components/tools/pdf/DeletePdfPagesTool").then((m) => m.DeletePdfPagesTool),
   { loading: LoadingPane }
 );
+const WatermarkPdfTool = dynamic(
+  () => import("@/components/tools/pdf/WatermarkPdfTool").then((m) => m.WatermarkPdfTool),
+  { loading: LoadingPane }
+);
 
 const WordCounterTool = dynamic(
   () => import("@/components/tools/study/WordCounterTool").then((m) => m.WordCounterTool),
@@ -138,6 +142,10 @@ const UnitConverterTool = dynamic(
   () => import("@/components/tools/utilities/UnitConverterTool").then((m) => m.UnitConverterTool),
   { loading: LoadingPane }
 );
+const ImageCompressorTool = dynamic(
+  () => import("@/components/tools/utilities/ImageCompressorTool").then((m) => m.ImageCompressorTool),
+  { loading: LoadingPane }
+);
 
 export function ToolRenderer({ slug }: { slug: string }) {
   switch (slug) {
@@ -157,6 +165,8 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <ExtractPdfPagesTool />;
     case "delete-pdf-pages":
       return <DeletePdfPagesTool />;
+    case "watermark-pdf":
+      return <WatermarkPdfTool />;
 
     case "word-counter":
       return <WordCounterTool />;
@@ -211,6 +221,8 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <QrCodeGeneratorTool />;
     case "unit-converter":
       return <UnitConverterTool />;
+    case "image-compressor":
+      return <ImageCompressorTool />;
 
     default:
       return null;

@@ -39,7 +39,9 @@ export type ToolIconName =
   | "Quote"
   | "BookMarked"
   | "QrCode"
-  | "Scale";
+  | "Scale"
+  | "Stamp"
+  | "SlidersHorizontal";
 
 export interface ToolCategory {
   slug: CategorySlug;
@@ -1037,6 +1039,62 @@ export const TOOLS: ToolDefinition[] = [
       },
     ],
     relatedSlugs: ["percentage-calculator", "gpa-to-percentage", "qr-code-generator", "word-counter"],
+  },
+  {
+    slug: "watermark-pdf",
+    title: "PDF Watermark & Page Numbers",
+    shortTitle: "Watermark PDF",
+    category: "pdf-tools",
+    description:
+      "Add custom diagonal text watermarks and automatic page numbers (Page 1 of N) to any PDF directly inside your browser.",
+    tagline: "Stamp watermarks & page numbers on PDFs with zero uploads.",
+    iconName: "Stamp",
+    recentlyAdded: true,
+    keywords: ["watermark", "page numbers", "stamp", "draft", "confidential", "pdf"],
+    instructions: [
+      "Upload a PDF file from your device.",
+      "Enable and customize a text watermark (text, opacity, font size, angle, color) and/or page numbering format and corner.",
+      "Click Apply & Build PDF to preview the result stats and download immediately.",
+    ],
+    faqs: [
+      {
+        q: "Can I add only page numbers without a watermark?",
+        a: "Yes. Toggle off the watermark switch and keep Page Numbers enabled (or vice versa).",
+      },
+      {
+        q: "Are my PDFs sent to an external server?",
+        a: "No. Everything runs inside your browser using pdf-lib so confidential drafts stay on your device.",
+      },
+    ],
+    relatedSlugs: ["merge-pdf", "assignment-cover-page", "compress-pdf", "rotate-pdf"],
+  },
+  {
+    slug: "image-compressor",
+    title: "Image Compressor & Resizer",
+    shortTitle: "Image Compressor",
+    category: "student-utilities",
+    description:
+      "Compress JPG, PNG, and WebP images, resize dimensions, or hit exact portal KB caps (like 50 KB or 100 KB) locally in your browser.",
+    tagline: "Shrink photos & hit strict portal KB limits offline.",
+    iconName: "SlidersHorizontal",
+    recentlyAdded: true,
+    keywords: ["image", "compress", "resize", "kb", "passport", "jpg", "png", "webp"],
+    instructions: [
+      "Upload a JPG, PNG, or WebP image from your device.",
+      "Adjust quality, max width, output format, or set a Target Max KB limit (e.g. 50 KB for exam/job forms).",
+      "Compare original vs. compressed size with live preview and download the optimized image.",
+    ],
+    faqs: [
+      {
+        q: "How does Target Max KB mode work?",
+        a: "StudentKit automatically steps down JPEG/WebP quality (and gently scales dimensions if needed) until your image fits below the KB limit you entered.",
+      },
+      {
+        q: "Which output format gives the smallest file size?",
+        a: "WebP typically produces the smallest size, while JPEG is universally accepted by university, exam, and government upload portals.",
+      },
+    ],
+    relatedSlugs: ["jpg-to-pdf", "pdf-to-jpg", "compress-pdf", "qr-code-generator"],
   },
 ];
 

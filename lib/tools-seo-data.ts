@@ -580,4 +580,40 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
   },
+  "watermark-pdf": {
+    seoTitle: "PDF Watermark & Page Numbers Free Online",
+    metaDescription:
+      "Add custom diagonal watermarks and automatic page numbers to any PDF directly in your browser. Zero signup, zero file uploads, instant download.",
+    overview:
+      "PDF Watermark & Page Numbers stamps custom text watermarks (such as DRAFT, CONFIDENTIAL, or your name) and clean footer page numbers onto every page of a PDF locally using pdf-lib. Customize opacity, angle, font size, color, and page-number alignment.",
+    useCases: [
+      "Add Page 1 of N footers to multi-page assignment reports, resumes, and lab manuals.",
+      "Stamp DRAFT or DO NOT DISTRIBUTE watermarks on portfolio samples and thesis previews.",
+      "Number merged PDF packets cleanly after combining cover pages and chapters.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I customize the watermark color and transparency?",
+        a: "Yes. Choose any accent color, adjust opacity from 5% to 60%, and set diagonal or horizontal rotation.",
+      },
+    ],
+  },
+  "image-compressor": {
+    seoTitle: "Image Compressor & Resizer Free — Target KB",
+    metaDescription:
+      "Compress JPG, PNG, and WebP images, resize pixels, or shrink photos under exact 50 KB / 100 KB portal limits locally in your browser.",
+    overview:
+      "Image Compressor & Resizer shrinks and resizes photos locally via HTML5 Canvas without sending personal photos to remote servers. Pick manual quality/width controls, choose quick portal presets, or enter a Target Max KB cap to fit strict upload forms.",
+    useCases: [
+      "Shrink passport photos and signatures under 50 KB or 100 KB for exam and visa portals.",
+      "Convert heavy PNG screenshots into lightweight WebP or JPEG files for docs and websites.",
+      "Resize high-megapixel phone photos down to 1080px or 800px before uploading.",
+    ],
+    extraFaqs: [
+      {
+        q: "Does compressing a PNG with transparency keep transparency?",
+        a: "Choosing PNG or WebP preserves alpha transparency; choosing JPEG fills transparent regions with a clean white background.",
+      },
+    ],
+  },
 };

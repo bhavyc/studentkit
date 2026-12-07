@@ -28,6 +28,8 @@ import {
   RotateCw,
   Scale,
   Scissors,
+  SlidersHorizontal,
+  Stamp,
   Target,
   Timer,
   Type,
@@ -68,6 +70,8 @@ const ICON_MAP: Record<ToolIconName, React.ComponentType<LucideProps>> = {
   BookMarked,
   QrCode,
   Scale,
+  Stamp,
+  SlidersHorizontal,
 };
 
 interface ToolIconProps extends LucideProps {

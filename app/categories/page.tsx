@@ -2,26 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ToolIcon } from "@/components/ui/ToolIcon";
-import { CATEGORIES, getToolsByCategory } from "@/lib/tools-registry";
+import { CATEGORIES, getToolsByCategory, TOOLS } from "@/lib/tools-registry";
 import { absoluteUrl } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "7 Free Student & Productivity Tool Categories",
-  description:
-    "Browse 32 free browser tools organized across 7 categories: PDF Tools, Study Tools, Assignment Generators, Academic Calculators, Planners, and Citations.",
+  description: `Browse ${TOOLS.length} free browser tools organized across 7 categories: PDF Tools, Study Tools, Assignment Generators, Calculators, Planners, and Citations.`,
   alternates: { canonical: "/categories/" },
   openGraph: {
     title: "7 Free Student & Productivity Tool Categories | StudentKit",
-    description:
-      "Browse 32 free browser tools organized across 7 categories for PDFs, studying, assignments, calculators, and citations.",
+    description: `Browse ${TOOLS.length} free browser tools organized across 7 categories for PDFs, studying, assignments, calculators, and citations.`,
     url: absoluteUrl("/categories/"),
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "7 Free Student & Productivity Tool Categories | StudentKit",
-    description:
-      "Browse 32 free browser tools organized across 7 categories for PDFs, studying, assignments, calculators, and citations.",
+    description: `Browse ${TOOLS.length} free browser tools organized across 7 categories for PDFs, studying, assignments, calculators, and citations.`,
   },
 };
 

@@ -5,19 +5,19 @@ import { TOOLS } from "@/lib/tools-registry";
 import { absoluteUrl } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "All 32 Free Browser Tools for Students",
-  description: `Explore all ${TOOLS.length} free browser-based utilities for PDF editing, study notes, assignment covers, CGPA/SGPA calculators, planners, and APA/MLA citations.`,
+  title: `All ${TOOLS.length} Free Browser Tools for Students`,
+  description: `Explore all ${TOOLS.length} free browser-based utilities for PDF editing, image compression, study notes, cover pages, calculators, and citations.`,
   alternates: { canonical: "/tools/" },
   openGraph: {
-    title: "All 32 Free Browser Tools for Students | StudentKit",
-    description: `Explore all ${TOOLS.length} free browser-based utilities for PDFs, studying, cover pages, calculators, and citations.`,
+    title: `All ${TOOLS.length} Free Browser Tools for Students | StudentKit`,
+    description: `Explore all ${TOOLS.length} free browser-based utilities for PDFs, images, studying, cover pages, calculators, and citations.`,
     url: absoluteUrl("/tools/"),
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "All 32 Free Browser Tools for Students | StudentKit",
-    description: `Explore all ${TOOLS.length} free browser-based utilities for PDFs, studying, cover pages, calculators, and citations.`,
+    title: `All ${TOOLS.length} Free Browser Tools for Students | StudentKit`,
+    description: `Explore all ${TOOLS.length} free browser-based utilities for PDFs, images, studying, cover pages, calculators, and citations.`,
   },
 };
 
