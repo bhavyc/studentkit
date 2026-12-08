@@ -616,4 +616,22 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
   },
+  "organize-pdf": {
+    seoTitle: "Organize PDF Pages Free — Reorder & Rotate",
+    metaDescription:
+      "Reorder, rotate, duplicate, and delete PDF pages visually with live thumbnails directly in your browser. Free, fast, no signup, zero uploads.",
+    overview:
+      "PDF Visual Page Organizer renders lightweight page thumbnails locally using PDF.js so you can visually rearrange, rotate, duplicate, or remove pages in a single workspace. The final PDF is rebuilt losslessly with pdf-lib without sending documents to any server.",
+    useCases: [
+      "Fix out-of-order scanned assignment pages and sideways sheets in one visual pass.",
+      "Move a newly merged cover page or table of contents to the front of a report.",
+      "Duplicate a template form page or reverse slide order before exporting.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I undo page deletions or reorder changes before downloading?",
+        a: "Yes. Click Reset Order anytime to restore all original pages and rotations from your uploaded PDF.",
+      },
+    ],
+  },
 };

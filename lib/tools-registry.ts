@@ -41,7 +41,8 @@ export type ToolIconName =
   | "QrCode"
   | "Scale"
   | "Stamp"
-  | "SlidersHorizontal";
+  | "SlidersHorizontal"
+  | "LayoutGrid";
 
 export interface ToolCategory {
   slug: CategorySlug;
@@ -1095,6 +1096,34 @@ export const TOOLS: ToolDefinition[] = [
       },
     ],
     relatedSlugs: ["jpg-to-pdf", "pdf-to-jpg", "compress-pdf", "qr-code-generator"],
+  },
+  {
+    slug: "organize-pdf",
+    title: "PDF Visual Page Organizer",
+    shortTitle: "Organize PDF",
+    category: "pdf-tools",
+    description:
+      "Reorder, rotate, duplicate, and delete individual PDF pages visually using live page thumbnails directly in your browser.",
+    tagline: "Drag, rotate, duplicate & reorder PDF pages visually offline.",
+    iconName: "LayoutGrid",
+    recentlyAdded: true,
+    keywords: ["organize pdf", "reorder pdf pages", "rearrange pdf", "sort pdf pages", "thumbnails"],
+    instructions: [
+      "Upload any PDF file to generate live page thumbnails locally in your browser.",
+      "Drag cards or click arrow buttons to reorder pages, rotate sideways pages 90°, duplicate sheets, or remove unwanted pages.",
+      "Click Build Organized PDF to assemble the updated document and download immediately.",
+    ],
+    faqs: [
+      {
+        q: "Can I drag and drop pages into a new order?",
+        a: "Yes. Drag any thumbnail card onto another to reorder pages, or use the left and right arrow buttons on mobile.",
+      },
+      {
+        q: "Does organizing pages reduce text clarity?",
+        a: "No. Thumbnails are used only for previewing—your final PDF copies original vector text and embedded images losslessly via pdf-lib.",
+      },
+    ],
+    relatedSlugs: ["merge-pdf", "split-pdf", "rotate-pdf", "delete-pdf-pages"],
   },
 ];
 

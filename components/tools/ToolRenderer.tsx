@@ -44,6 +44,10 @@ const WatermarkPdfTool = dynamic(
   () => import("@/components/tools/pdf/WatermarkPdfTool").then((m) => m.WatermarkPdfTool),
   { loading: LoadingPane }
 );
+const OrganizePdfTool = dynamic(
+  () => import("@/components/tools/pdf/OrganizePdfTool").then((m) => m.OrganizePdfTool),
+  { loading: LoadingPane }
+);
 
 const WordCounterTool = dynamic(
   () => import("@/components/tools/study/WordCounterTool").then((m) => m.WordCounterTool),
@@ -167,6 +171,8 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <DeletePdfPagesTool />;
     case "watermark-pdf":
       return <WatermarkPdfTool />;
+    case "organize-pdf":
+      return <OrganizePdfTool />;
 
     case "word-counter":
       return <WordCounterTool />;

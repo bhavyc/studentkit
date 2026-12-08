@@ -20,6 +20,7 @@ import {
   Hourglass,
   Image as ImageIcon,
   Layers,
+  LayoutGrid,
   ListTodo,
   Minimize2,
   Percent,
@@ -72,6 +73,7 @@ const ICON_MAP: Record<ToolIconName, React.ComponentType<LucideProps>> = {
   Scale,
   Stamp,
   SlidersHorizontal,
+  LayoutGrid,
 };
 
 interface ToolIconProps extends LucideProps {
