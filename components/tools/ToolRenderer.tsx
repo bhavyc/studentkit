@@ -48,6 +48,10 @@ const OrganizePdfTool = dynamic(
   () => import("@/components/tools/pdf/OrganizePdfTool").then((m) => m.OrganizePdfTool),
   { loading: LoadingPane }
 );
+const SignPdfTool = dynamic(
+  () => import("@/components/tools/pdf/SignPdfTool").then((m) => m.SignPdfTool),
+  { loading: LoadingPane }
+);
 
 const WordCounterTool = dynamic(
   () => import("@/components/tools/study/WordCounterTool").then((m) => m.WordCounterTool),
@@ -173,6 +177,8 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <WatermarkPdfTool />;
     case "organize-pdf":
       return <OrganizePdfTool />;
+    case "sign-pdf":
+      return <SignPdfTool />;
 
     case "word-counter":
       return <WordCounterTool />;

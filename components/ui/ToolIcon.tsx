@@ -23,6 +23,7 @@ import {
   LayoutGrid,
   ListTodo,
   Minimize2,
+  PenTool,
   Percent,
   QrCode,
   Quote,
@@ -74,6 +75,7 @@ const ICON_MAP: Record<ToolIconName, React.ComponentType<LucideProps>> = {
   Stamp,
   SlidersHorizontal,
   LayoutGrid,
+  PenTool,
 };
 
 interface ToolIconProps extends LucideProps {

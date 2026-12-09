@@ -634,4 +634,22 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
   },
+  "sign-pdf": {
+    seoTitle: "Sign PDF Free Online — Draw & Place Offline",
+    metaDescription:
+      "Draw, type, or upload your signature and place it accurately on any PDF page directly in your browser. Free, no signup, zero server uploads.",
+    overview:
+      "Sign PDF & Signature Pad lets you sign internship offer letters, NOC forms, rent agreements, and project declarations without uploading private documents online. Create a signature by drawing, typing, or uploading an image, position it visually on the page preview, optionally add a date stamp, and download the signed PDF.",
+    useCases: [
+      "Sign college NOC forms, internship offer letters, and scholarship declarations privately.",
+      "Add handwritten-style signatures and date stamps to freelance contracts or invoices.",
+      "Place an existing transparent PNG signature onto multi-page PDF documents on mobile or desktop.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I include today's date underneath my signature?",
+        a: "Yes. Enable the optional Date Stamp toggle and customize the text before building the signed PDF.",
+      },
+    ],
+  },
 };

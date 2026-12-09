@@ -42,7 +42,8 @@ export type ToolIconName =
   | "Scale"
   | "Stamp"
   | "SlidersHorizontal"
-  | "LayoutGrid";
+  | "LayoutGrid"
+  | "PenTool";
 
 export interface ToolCategory {
   slug: CategorySlug;
@@ -1124,6 +1125,34 @@ export const TOOLS: ToolDefinition[] = [
       },
     ],
     relatedSlugs: ["merge-pdf", "split-pdf", "rotate-pdf", "delete-pdf-pages"],
+  },
+  {
+    slug: "sign-pdf",
+    title: "Sign PDF & Signature Pad",
+    shortTitle: "Sign PDF",
+    category: "pdf-tools",
+    description:
+      "Draw, type, or upload a signature and place it anywhere on your PDF pages directly in your browser with zero file uploads.",
+    tagline: "Draw or type a signature & stamp it onto PDFs locally.",
+    iconName: "PenTool",
+    recentlyAdded: true,
+    keywords: ["sign pdf", "esignature", "signature pad", "fill and sign", "pdf signature"],
+    instructions: [
+      "Upload any PDF document and choose the page you want to sign.",
+      "Draw your signature on the pad, type your name as a signature, or upload an existing signature image.",
+      "Click or drag on the page preview to position and resize your signature, then click Sign & Build PDF to download.",
+    ],
+    faqs: [
+      {
+        q: "Are my confidential PDFs and signatures uploaded to a server?",
+        a: "Never. Both your signature image and PDF are combined locally inside your browser using pdf-lib.",
+      },
+      {
+        q: "Does the signature pad work on mobile touchscreens and trackpads?",
+        a: "Yes. Pointer events support finger touch, Apple Pencil/stylus, trackpads, and mice smoothly.",
+      },
+    ],
+    relatedSlugs: ["merge-pdf", "watermark-pdf", "assignment-cover-page", "compress-pdf"],
   },
 ];
 
