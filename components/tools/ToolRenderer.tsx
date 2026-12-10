@@ -52,6 +52,10 @@ const SignPdfTool = dynamic(
   () => import("@/components/tools/pdf/SignPdfTool").then((m) => m.SignPdfTool),
   { loading: LoadingPane }
 );
+const PdfToTextTool = dynamic(
+  () => import("@/components/tools/pdf/PdfToTextTool").then((m) => m.PdfToTextTool),
+  { loading: LoadingPane }
+);
 
 const WordCounterTool = dynamic(
   () => import("@/components/tools/study/WordCounterTool").then((m) => m.WordCounterTool),
@@ -179,6 +183,8 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <OrganizePdfTool />;
     case "sign-pdf":
       return <SignPdfTool />;
+    case "pdf-to-text":
+      return <PdfToTextTool />;
 
     case "word-counter":
       return <WordCounterTool />;

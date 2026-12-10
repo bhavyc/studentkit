@@ -652,4 +652,22 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
   },
+  "pdf-to-text": {
+    seoTitle: "PDF to Text Extractor Free — Copy Text Offline",
+    metaDescription:
+      "Extract selectable text from any PDF page-by-page directly in your browser. Copy clean text or download .txt with zero file uploads or signup.",
+    overview:
+      "PDF to Text Extractor reads embedded text layers from academic papers, eBooks, lecture slides, and contracts right inside your browser using PDF.js. Filter specific page ranges, optionally unwrap broken lines, inspect page-by-page results, and export as a plain .txt file.",
+    useCases: [
+      "Pull quotes, abstracts, and sections from multi-page research PDFs into your notes.",
+      "Extract text from specific page ranges of a textbook or syllabus without manual copying.",
+      "Convert digital PDF reports into plain .txt files for word counting or editing.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I extract text from only specific pages of a large PDF?",
+        a: "Yes. Select Custom range and enter pages like 1-3, 6 to extract only the sections you need.",
+      },
+    ],
+  },
 };

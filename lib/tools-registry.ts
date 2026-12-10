@@ -43,7 +43,8 @@ export type ToolIconName =
   | "Stamp"
   | "SlidersHorizontal"
   | "LayoutGrid"
-  | "PenTool";
+  | "PenTool"
+  | "FileSearch";
 
 export interface ToolCategory {
   slug: CategorySlug;
@@ -1153,6 +1154,34 @@ export const TOOLS: ToolDefinition[] = [
       },
     ],
     relatedSlugs: ["merge-pdf", "watermark-pdf", "assignment-cover-page", "compress-pdf"],
+  },
+  {
+    slug: "pdf-to-text",
+    title: "PDF to Text Extractor",
+    shortTitle: "PDF to Text",
+    category: "pdf-tools",
+    description:
+      "Extract selectable text from any PDF page-by-page directly inside your browser and copy or download as a clean .txt file.",
+    tagline: "Extract readable text from PDFs locally with zero uploads.",
+    iconName: "FileSearch",
+    recentlyAdded: true,
+    keywords: ["pdf to text", "extract text from pdf", "pdf text extractor", "copy pdf text", "txt"],
+    instructions: [
+      "Upload any PDF document containing selectable text from your device.",
+      "Choose All Pages or enter custom page ranges (e.g. 1-4, 7), and toggle page headers or line joining.",
+      "Click Extract Text to read, copy to clipboard, or download the result as a .txt file.",
+    ],
+    faqs: [
+      {
+        q: "Does PDF to Text upload my document anywhere?",
+        a: "No. Text extraction runs 100% locally in your browser using Mozilla's PDF.js engine.",
+      },
+      {
+        q: "What if my PDF is a scanned photo without selectable text?",
+        a: "This tool extracts embedded digital text layers directly without cloud OCR. If a PDF is image-only, it will report 0 text characters found.",
+      },
+    ],
+    relatedSlugs: ["notes-formatter", "word-counter", "extract-pdf-pages", "pdf-to-jpg"],
   },
 ];
 

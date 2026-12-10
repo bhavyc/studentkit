@@ -12,6 +12,7 @@ import {
   FileImage,
   FileMinus,
   FileOutput,
+  FileSearch,
   FileStack,
   FileText,
   FolderKanban,
@@ -76,6 +77,7 @@ const ICON_MAP: Record<ToolIconName, React.ComponentType<LucideProps>> = {
   SlidersHorizontal,
   LayoutGrid,
   PenTool,
+  FileSearch,
 };
 
 interface ToolIconProps extends LucideProps {
