@@ -16,6 +16,7 @@ import {
   FileStack,
   FileText,
   FolderKanban,
+  GitCompareArrows,
   GraduationCap,
   HeartHandshake,
   Hourglass,
@@ -78,6 +79,7 @@ const ICON_MAP: Record<ToolIconName, React.ComponentType<LucideProps>> = {
   LayoutGrid,
   PenTool,
   FileSearch,
+  GitCompareArrows,
 };
 
 interface ToolIconProps extends LucideProps {

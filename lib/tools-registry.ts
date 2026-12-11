@@ -44,7 +44,8 @@ export type ToolIconName =
   | "SlidersHorizontal"
   | "LayoutGrid"
   | "PenTool"
-  | "FileSearch";
+  | "FileSearch"
+  | "GitCompareArrows";
 
 export interface ToolCategory {
   slug: CategorySlug;
@@ -1182,6 +1183,41 @@ export const TOOLS: ToolDefinition[] = [
       },
     ],
     relatedSlugs: ["notes-formatter", "word-counter", "extract-pdf-pages", "pdf-to-jpg"],
+  },
+  {
+    slug: "text-diff",
+    title: "Text Diff & Comparison Tool",
+    shortTitle: "Text Diff",
+    category: "study-tools",
+    description:
+      "Compare two essay drafts, notes, JSON files, or code snippets side-by-side with line and word-level highlights directly in your browser.",
+    tagline: "Compare drafts & code line-by-line and word-by-word offline.",
+    iconName: "GitCompareArrows",
+    recentlyAdded: true,
+    keywords: [
+      "text diff",
+      "diff checker",
+      "compare text",
+      "compare two texts",
+      "code diff",
+      "draft comparison",
+    ],
+    instructions: [
+      "Paste or upload two versions of your text, essay draft, or code file into Original Text and Modified Text.",
+      "Switch between Side-by-Side, Unified, or Inline Prose views and toggle case or whitespace filters if needed.",
+      "Inspect exact added, removed, and word-level changes, then copy or export the unified .diff patch.",
+    ],
+    faqs: [
+      {
+        q: "Does the Text Diff tool upload my essays or code to any server?",
+        a: "No. All line-level and word-level diff calculations execute 100% locally inside your browser so unpublished drafts and code never leave your device.",
+      },
+      {
+        q: "What is the difference between Side-by-Side, Unified, and Inline Prose views?",
+        a: "Side-by-Side aligns original and modified lines horizontally for easy scanning, Unified shows classic Git-style +/- rows in one column, and Inline Prose highlights word insertions and deletions directly inside paragraphs.",
+      },
+    ],
+    relatedSlugs: ["word-counter", "notes-formatter", "markdown-to-pdf", "character-counter"],
   },
 ];
 

@@ -670,4 +670,26 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
   },
+  "text-diff": {
+    seoTitle: "Text Diff Checker Free Online — Compare Text & Code",
+    metaDescription:
+      "Compare two texts, essay drafts, JSON, or code files side-by-side in your browser. Highlight line and word differences locally with zero uploads.",
+    overview:
+      "Text Diff & Comparison Tool computes fast line-by-line and inline word-level differences between two versions of any text, essay draft, Markdown note, JSON config, or source code file directly in your browser. Switch between Side-by-Side, Unified, and Inline Prose views, filter unchanged lines, ignore extra whitespace or casing, and export a standard .diff patch.",
+    useCases: [
+      "Compare two revisions of an academic essay, SOP, cover letter, or lab report before final submission.",
+      "Inspect code, JSON, CSV, or config file edits side-by-side without logging into external diff websites.",
+      "Proofread edited paragraphs cleanly in Inline Prose view to spot word-level additions and deletions.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I ignore capitalization or spacing differences when comparing texts?",
+        a: "Yes. Enable Ignore extra spaces or Ignore case above the input panes to focus strictly on meaningful content changes.",
+      },
+      {
+        q: "Can I upload files instead of pasting text manually?",
+        a: "Yes. Use the Load File buttons above either pane to open local .txt, .md, .json, .csv, or code files directly in the browser.",
+      },
+    ],
+  },
 };

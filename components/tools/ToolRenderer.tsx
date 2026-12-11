@@ -85,6 +85,10 @@ const PomodoroTimerTool = dynamic(
   () => import("@/components/tools/study/PomodoroTimerTool").then((m) => m.PomodoroTimerTool),
   { loading: LoadingPane }
 );
+const TextDiffTool = dynamic(
+  () => import("@/components/tools/study/TextDiffTool").then((m) => m.TextDiffTool),
+  { loading: LoadingPane }
+);
 
 const AssignmentCoverTool = dynamic(
   () => import("@/components/tools/assignment/AssignmentCoverTool").then((m) => m.AssignmentCoverTool),
@@ -200,6 +204,8 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <QuizMakerTool />;
     case "pomodoro-timer":
       return <PomodoroTimerTool />;
+    case "text-diff":
+      return <TextDiffTool />;
 
     case "assignment-cover-page":
       return <AssignmentCoverTool />;
