@@ -45,7 +45,8 @@ export type ToolIconName =
   | "LayoutGrid"
   | "PenTool"
   | "FileSearch"
-  | "GitCompareArrows";
+  | "GitCompareArrows"
+  | "FileCheck2";
 
 export interface ToolCategory {
   slug: CategorySlug;
@@ -1218,6 +1219,42 @@ export const TOOLS: ToolDefinition[] = [
       },
     ],
     relatedSlugs: ["word-counter", "notes-formatter", "markdown-to-pdf", "character-counter"],
+  },
+  {
+    slug: "resume-builder",
+    title: "ATS Resume & CV Builder",
+    shortTitle: "Resume Builder",
+    category: "student-utilities",
+    description:
+      "Build a clean, ATS-readable resume or CV with live preview, readiness score, LocalStorage auto-save, and selectable-text PDF export in your browser.",
+    tagline: "Create ATS-friendly resumes & export clean PDFs offline.",
+    iconName: "FileCheck2",
+    popular: true,
+    recentlyAdded: true,
+    keywords: [
+      "ats resume builder",
+      "free resume maker",
+      "cv builder pdf",
+      "student resume generator",
+      "ats friendly cv",
+      "resume pdf offline",
+    ],
+    instructions: [
+      "Start with a sample resume or clear fields, then edit Contact, Summary, Experience, Projects, Education, and Skills.",
+      "Choose Classic Centered, Modern Left Accent, or Compact 1-Page formatting, A4 or US Letter paper, and Helvetica or Times font.",
+      "Review your live ATS Readiness Score and click Download ATS PDF to save a machine-readable PDF.",
+    ],
+    faqs: [
+      {
+        q: "Is the exported resume PDF genuinely ATS-friendly and selectable?",
+        a: "Yes. StudentKit builds single-column vector text PDFs with jsPDF rather than flat images, so Applicant Tracking Systems can parse every heading, role, date, and skill cleanly.",
+      },
+      {
+        q: "Where is my resume saved while I edit?",
+        a: "Your draft auto-saves locally inside your browser's LocalStorage. You can also export or import a JSON backup file anytime.",
+      },
+    ],
+    relatedSlugs: ["markdown-to-pdf", "assignment-cover-page", "word-counter", "sign-pdf"],
   },
 ];
 

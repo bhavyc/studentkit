@@ -692,4 +692,26 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
   },
+  "resume-builder": {
+    seoTitle: "ATS Resume & CV Builder Free — Export Clean PDF",
+    metaDescription:
+      "Build an ATS-friendly resume or CV with live preview, readiness score, and selectable-text PDF export directly in your browser. Zero signup or uploads.",
+    overview:
+      "ATS Resume & CV Builder helps students, fresh graduates, and professionals create clean single-column resumes without watermarks, paywalls, or account signups. Edit contact metadata, internships, projects, education, and skill groups alongside a live paper preview, check ATS readiness tips, and export a selectable-text PDF or JSON backup locally.",
+    useCases: [
+      "Create internship and campus placement resumes using Classic Centered or Compact 1-Page templates.",
+      "Tailor project bullets and skill keywords for software, data, or business roles with live ATS checks.",
+      "Maintain a portable resume backup via browser LocalStorage and JSON export without third-party clouds.",
+    ],
+    extraFaqs: [
+      {
+        q: "Does this resume builder add watermarks or lock PDF downloads behind signup?",
+        a: "Never. All templates, ATS checks, JSON backups, and PDF exports are completely free with zero watermarks or login walls.",
+      },
+      {
+        q: "Which paper sizes and fonts are supported?",
+        a: "You can switch between A4 and US Letter page sizes and export using clean sans-serif (Helvetica) or serif (Times) typography.",
+      },
+    ],
+  },
 };

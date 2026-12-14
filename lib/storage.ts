@@ -16,6 +16,7 @@ export const STORAGE_KEYS = {
   MARKDOWN: "studentkit:markdown-pdf",
   ANALYTICS: "studentkit:analytics",
   ADMIN_SETTINGS: "studentkit:admin-settings",
+  RESUME_BUILDER: "studentkit:resume-builder",
 } as const;
 
 export function isBrowser(): boolean {

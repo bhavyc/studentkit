@@ -9,6 +9,7 @@ import {
   CalendarRange,
   CheckSquare,
   FileCode,
+  FileCheck2,
   FileImage,
   FileMinus,
   FileOutput,
@@ -80,6 +81,7 @@ const ICON_MAP: Record<ToolIconName, React.ComponentType<LucideProps>> = {
   PenTool,
   FileSearch,
   GitCompareArrows,
+  FileCheck2,
 };
 
 interface ToolIconProps extends LucideProps {

@@ -162,6 +162,10 @@ const ImageCompressorTool = dynamic(
   () => import("@/components/tools/utilities/ImageCompressorTool").then((m) => m.ImageCompressorTool),
   { loading: LoadingPane }
 );
+const ResumeBuilderTool = dynamic(
+  () => import("@/components/tools/utilities/ResumeBuilderTool").then((m) => m.ResumeBuilderTool),
+  { loading: LoadingPane }
+);
 
 export function ToolRenderer({ slug }: { slug: string }) {
   switch (slug) {
@@ -247,6 +251,8 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <UnitConverterTool />;
     case "image-compressor":
       return <ImageCompressorTool />;
+    case "resume-builder":
+      return <ResumeBuilderTool />;
 
     default:
       return null;
