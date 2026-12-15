@@ -166,6 +166,13 @@ const ResumeBuilderTool = dynamic(
   () => import("@/components/tools/utilities/ResumeBuilderTool").then((m) => m.ResumeBuilderTool),
   { loading: LoadingPane }
 );
+const ColorPaletteContrastTool = dynamic(
+  () =>
+    import("@/components/tools/utilities/ColorPaletteContrastTool").then(
+      (m) => m.ColorPaletteContrastTool
+    ),
+  { loading: LoadingPane }
+);
 
 export function ToolRenderer({ slug }: { slug: string }) {
   switch (slug) {
@@ -253,6 +260,8 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <ImageCompressorTool />;
     case "resume-builder":
       return <ResumeBuilderTool />;
+    case "color-palette-contrast":
+      return <ColorPaletteContrastTool />;
 
     default:
       return null;

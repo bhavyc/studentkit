@@ -714,4 +714,26 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
   },
+  "color-palette-contrast": {
+    seoTitle: "Color Palette & WCAG Contrast Checker Free Online",
+    metaDescription:
+      "Check WCAG AA/AAA color contrast ratios, auto-fix text accessibility, generate 50-950 shade scales, and extract palettes from images locally in browser.",
+    overview:
+      "Color Palette & WCAG Contrast Checker brings together accessibility testing, brand palette harmonies, 50-950 UI shade scales, and local image color sampling in one fast browser tool. Test foreground/background pairs against WCAG 2.1 AA and AAA thresholds, auto-adjust text lightness without losing brand hue, and export CSS variables, Tailwind v4 tokens, JSON, or SVG swatches.",
+    useCases: [
+      "Verify accessible UI button, badge, and body text contrast before shipping web apps or slide decks.",
+      "Extract 5 cohesive hex colors locally from a logo, inspiration photo, or UI screenshot via HTML5 Canvas.",
+      "Generate full 50-950 brand shade ramps ready to paste straight into CSS :root variables or Tailwind @theme.",
+    ],
+    extraFaqs: [
+      {
+        q: "What does Auto-Fix AA / Boost to AAA do?",
+        a: "It preserves your foreground color's hue and saturation while adjusting lightness via binary search until the foreground meets 4.5:1 (AA) or 7.0:1 (AAA) contrast against your background.",
+      },
+      {
+        q: "Which formats can I export my palette in?",
+        a: "You can copy ready-to-use CSS custom properties, Tailwind v4 @theme variables, structured JSON, individual HEX values, or download a vector SVG swatch banner.",
+      },
+    ],
+  },
 };

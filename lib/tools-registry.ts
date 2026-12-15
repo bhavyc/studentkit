@@ -46,7 +46,8 @@ export type ToolIconName =
   | "PenTool"
   | "FileSearch"
   | "GitCompareArrows"
-  | "FileCheck2";
+  | "FileCheck2"
+  | "Palette";
 
 export interface ToolCategory {
   slug: CategorySlug;
@@ -1255,6 +1256,41 @@ export const TOOLS: ToolDefinition[] = [
       },
     ],
     relatedSlugs: ["markdown-to-pdf", "assignment-cover-page", "word-counter", "sign-pdf"],
+  },
+  {
+    slug: "color-palette-contrast",
+    title: "Color Palette & WCAG Contrast Checker",
+    shortTitle: "Color & Contrast",
+    category: "student-utilities",
+    description:
+      "Check WCAG AA/AAA text contrast ratios, auto-fix unreadable colors, build harmony & 50-950 shade scales, and extract palettes from images locally.",
+    tagline: "Test WCAG contrast, generate shades & extract image palettes offline.",
+    iconName: "Palette",
+    recentlyAdded: true,
+    keywords: [
+      "color palette generator",
+      "wcag contrast checker",
+      "color contrast ratio",
+      "tailwind shade generator",
+      "image color extractor",
+      "css variables palette",
+    ],
+    instructions: [
+      "Pick or enter Foreground and Background hex colors to test live WCAG AA/AAA readability scores and preview headings, body copy, and buttons.",
+      "Click Auto-Fix AA or Boost to AAA if contrast fails, or choose any swatch from the Harmony Generator and assign it directly as FG or BG.",
+      "Upload any local screenshot or photo via Extract from Image, then copy CSS variables, Tailwind v4 tokens, JSON, or download an SVG swatch sheet.",
+    ],
+    faqs: [
+      {
+        q: "How are the WCAG contrast ratios calculated?",
+        a: "StudentKit follows the official WCAG 2.1 relative luminance formula: normal text requires 4.5:1 for AA and 7.0:1 for AAA, while large bold text (18px+) requires 3.0:1 for AA.",
+      },
+      {
+        q: "Are images uploaded when extracting colors?",
+        a: "No. Images are sampled locally inside an HTML5 Canvas in your browser and never leave your device.",
+      },
+    ],
+    relatedSlugs: ["image-compressor", "qr-code-generator", "resume-builder", "unit-converter"],
   },
 ];
 

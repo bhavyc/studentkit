@@ -26,6 +26,7 @@ import {
   LayoutGrid,
   ListTodo,
   Minimize2,
+  Palette,
   PenTool,
   Percent,
   QrCode,
@@ -82,6 +83,7 @@ const ICON_MAP: Record<ToolIconName, React.ComponentType<LucideProps>> = {
   FileSearch,
   GitCompareArrows,
   FileCheck2,
+  Palette,
 };
 
 interface ToolIconProps extends LucideProps {
