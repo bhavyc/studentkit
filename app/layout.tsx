@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    "Free privacy-first browser utility platform with 40 local tools for PDFs, image resizing, study notes, cover pages, resumes, GPA math, and citations.",
+    "Free privacy-first browser utility platform with 41 local tools for PDFs, image resizing, study notes, cover pages, resumes, GPA math, and citations.",
   keywords: [
     "student tools",
     "free pdf tools",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
     description:
-    "Free privacy-first browser utility platform with 40 local tools for PDFs, image resizing, study notes, cover pages, resumes, GPA math, and citations.",
+    "Free privacy-first browser utility platform with 41 local tools for PDFs, image resizing, study notes, cover pages, resumes, GPA math, and citations.",
     url: SITE_CONFIG.url,
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "StudentKit — Free All-in-One Student Utility Platform" }],
   },
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
     description:
-    "Free privacy-first browser utility platform with 40 local tools for PDFs, image resizing, study notes, cover pages, resumes, GPA math, and citations.",
+    "Free privacy-first browser utility platform with 41 local tools for PDFs, image resizing, study notes, cover pages, resumes, GPA math, and citations.",
     images: ["/og-image.jpg"],
   },
   verification: {

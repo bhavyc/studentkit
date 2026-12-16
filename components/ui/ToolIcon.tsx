@@ -31,6 +31,7 @@ import {
   Percent,
   QrCode,
   Quote,
+  Regex,
   RotateCw,
   Scale,
   Scissors,
@@ -84,6 +85,7 @@ const ICON_MAP: Record<ToolIconName, React.ComponentType<LucideProps>> = {
   GitCompareArrows,
   FileCheck2,
   Palette,
+  Regex,
 };
 
 interface ToolIconProps extends LucideProps {

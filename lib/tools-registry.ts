@@ -47,7 +47,8 @@ export type ToolIconName =
   | "FileSearch"
   | "GitCompareArrows"
   | "FileCheck2"
-  | "Palette";
+  | "Palette"
+  | "Regex";
 
 export interface ToolCategory {
   slug: CategorySlug;
@@ -1291,6 +1292,41 @@ export const TOOLS: ToolDefinition[] = [
       },
     ],
     relatedSlugs: ["image-compressor", "qr-code-generator", "resume-builder", "unit-converter"],
+  },
+  {
+    slug: "regex-tester",
+    title: "Regex Tester & Live Playground",
+    shortTitle: "Regex Tester",
+    category: "student-utilities",
+    description:
+      "Test regular expressions live with color-coded match highlights, numbered and named capture groups, find-and-replace preview, and JS/Python code snippets.",
+    tagline: "Debug regex patterns, groups & replacements locally offline.",
+    iconName: "Regex",
+    recentlyAdded: true,
+    keywords: [
+      "regex tester",
+      "regular expression tester",
+      "regex playground",
+      "regex match groups",
+      "regex find replace",
+      "regex cheat sheet",
+    ],
+    instructions: [
+      "Enter a regular expression pattern and toggle g, i, m, s, or u flags—or click a quick preset such as Email, URL, Date, or IPv4.",
+      "Paste sample text, code, or logs on the left to inspect color-coded matches on the right in real time.",
+      "Switch tabs below to inspect capture groups, test Find & Replace backreferences, copy JS/Python snippets, or insert tokens from the Cheat Sheet.",
+    ],
+    faqs: [
+      {
+        q: "Does the Regex Tester run locally or send my logs to a server?",
+        a: "Everything evaluates inside your browser using JavaScript's native RegExp engine. Confidential logs, code, and student datasets never leave your device.",
+      },
+      {
+        q: "Does it support named capture groups and backreferences?",
+        a: "Yes. Named groups such as (?<year>20\\d{2}) appear in the Match Details tab and work with $<year> or $1 backreferences in Find & Replace.",
+      },
+    ],
+    relatedSlugs: ["text-diff", "word-counter", "color-palette-contrast", "notes-formatter"],
   },
 ];
 

@@ -736,4 +736,26 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
   },
+  "regex-tester": {
+    seoTitle: "Regex Tester Free Online — Live Match & Groups",
+    metaDescription:
+      "Test regular expressions live in your browser with color-coded match highlights, capture groups, find-and-replace, cheat sheet, and JS/Python snippets.",
+    overview:
+      "Regex Tester & Live Playground lets students, developers, and data analysts write, debug, and test regular expressions directly inside their browser with zero server calls. Inspect color-coded inline matches, numbered and named capture groups, live Find & Replace substitutions, one-click JavaScript/Python code snippets, and an interactive token cheat sheet.",
+    useCases: [
+      "Validate and debug email, URL, date, hex color, or IPv4 patterns before writing form validation.",
+      "Extract matching fields or JSON arrays from server logs, CSV exports, and assignment datasets.",
+      "Learn regular expressions quickly using built-in presets and clickable cheat sheet tokens.",
+    ],
+    extraFaqs: [
+      {
+        q: "How does it handle zero-length matches like ^ or a*?",
+        a: "StudentKit includes automatic cursor advancement for zero-width global matches and caps match lists at 1,000 items so your browser tab stays responsive.",
+      },
+      {
+        q: "Can I export matched strings to JSON or copy a code snippet?",
+        a: "Yes. Click Copy Matches or Export JSON in the toolbar, or switch to the Code Snippet tab for JavaScript and Python snippets.",
+      },
+    ],
+  },
 };

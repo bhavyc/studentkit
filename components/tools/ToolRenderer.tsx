@@ -173,6 +173,13 @@ const ColorPaletteContrastTool = dynamic(
     ),
   { loading: LoadingPane }
 );
+const RegexTesterTool = dynamic(
+  () =>
+    import("@/components/tools/utilities/RegexTesterTool").then(
+      (m) => m.RegexTesterTool
+    ),
+  { loading: LoadingPane }
+);
 
 export function ToolRenderer({ slug }: { slug: string }) {
   switch (slug) {
@@ -262,6 +269,8 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <ResumeBuilderTool />;
     case "color-palette-contrast":
       return <ColorPaletteContrastTool />;
+    case "regex-tester":
+      return <RegexTesterTool />;
 
     default:
       return null;
