@@ -48,7 +48,8 @@ export type ToolIconName =
   | "GitCompareArrows"
   | "FileCheck2"
   | "Palette"
-  | "Regex";
+  | "Regex"
+  | "KeyRound";
 
 export interface ToolCategory {
   slug: CategorySlug;
@@ -1327,6 +1328,41 @@ export const TOOLS: ToolDefinition[] = [
       },
     ],
     relatedSlugs: ["text-diff", "word-counter", "color-palette-contrast", "notes-formatter"],
+  },
+  {
+    slug: "base64-url-jwt-decoder",
+    title: "Base64, URL & JWT Inspector",
+    shortTitle: "Base64 / URL / JWT",
+    category: "student-utilities",
+    description:
+      "Encode and decode UTF-8 Base64 strings, convert files to Data URIs, parse URL query parameters, and inspect JWT tokens locally without uploading secrets.",
+    tagline: "Decode Base64, URLs & JWT claims offline in your browser.",
+    iconName: "KeyRound",
+    recentlyAdded: true,
+    keywords: [
+      "base64 encoder decoder",
+      "url encoder decoder",
+      "jwt decoder",
+      "jwt token inspector",
+      "query string parser",
+      "file to base64",
+    ],
+    instructions: [
+      "Switch tabs between Base64 Encode / Decode, URL & Query Parser, and JWT Token Inspector.",
+      "For Base64 or URLs, paste plain or encoded text, toggle URL-safe or component modes, or convert any local file up to 5 MB into a Data URI.",
+      "For JWTs, paste a token (with or without Bearer) to inspect decoded JSON header, claims, and human-readable iat/exp timestamps privately.",
+    ],
+    faqs: [
+      {
+        q: "Is it safe to paste sensitive API tokens or JWTs here?",
+        a: "Yes. Every Base64 conversion, URL parse, and JWT decode executes 100% locally inside your browser—nothing is sent to a backend or logged externally.",
+      },
+      {
+        q: "Does Base64 encoding handle emojis, Hindi, and accented characters?",
+        a: "Yes. StudentKit uses TextEncoder/TextDecoder UTF-8 byte conversion instead of raw btoa(), so multi-byte Unicode strings encode and decode cleanly.",
+      },
+    ],
+    relatedSlugs: ["regex-tester", "text-diff", "qr-code-generator", "color-palette-contrast"],
   },
 ];
 

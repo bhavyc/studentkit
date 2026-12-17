@@ -180,6 +180,13 @@ const RegexTesterTool = dynamic(
     ),
   { loading: LoadingPane }
 );
+const Base64UrlJwtTool = dynamic(
+  () =>
+    import("@/components/tools/utilities/Base64UrlJwtTool").then(
+      (m) => m.Base64UrlJwtTool
+    ),
+  { loading: LoadingPane }
+);
 
 export function ToolRenderer({ slug }: { slug: string }) {
   switch (slug) {
@@ -271,6 +278,8 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <ColorPaletteContrastTool />;
     case "regex-tester":
       return <RegexTesterTool />;
+    case "base64-url-jwt-decoder":
+      return <Base64UrlJwtTool />;
 
     default:
       return null;

@@ -758,4 +758,26 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
   },
+  "base64-url-jwt-decoder": {
+    seoTitle: "Base64, URL & JWT Decoder — Local Dev Inspector",
+    metaDescription:
+      "Encode or decode UTF-8 Base64, files to Data URIs, URL query params, and inspect JWT headers & claims locally in your browser with zero uploads.",
+    overview:
+      "Base64, URL & JWT Inspector combines three essential developer and CS-coursework utilities inside a private browser workspace. Encode or decode UTF-8 Base64 & Base64URL strings, convert local images/files into Data URIs, inspect URL query parameters cleanly, and decode JWT headers, payload claims, and iat/exp timestamps without leaking tokens to third-party servers.",
+    useCases: [
+      "Debug authentication tokens and check JWT expiration times locally without sending secrets online.",
+      "Encode/decode Unicode text, OAuth callback URLs, or messy tracking query strings cleanly.",
+      "Convert small PNG icons, SVGs, or assets into inline Base64 Data URIs for HTML and CSS.",
+    ],
+    extraFaqs: [
+      {
+        q: "Does JWT inspection verify cryptographic signatures with my secret key?",
+        a: "No—for safety and zero-backend design, StudentKit decodes and formats the Base64URL header, payload claims, and timestamps locally without asking for signing secrets or private keys.",
+      },
+      {
+        q: "Can I parse query parameters from a full URL?",
+        a: "Yes. In the URL & Query Parser tab, pasting any URL or query string automatically renders decoded protocol, host, path, and key-value parameter rows.",
+      },
+    ],
+  },
 };

@@ -22,6 +22,7 @@ import {
   HeartHandshake,
   Hourglass,
   Image as ImageIcon,
+  KeyRound,
   Layers,
   LayoutGrid,
   ListTodo,
@@ -86,6 +87,7 @@ const ICON_MAP: Record<ToolIconName, React.ComponentType<LucideProps>> = {
   FileCheck2,
   Palette,
   Regex,
+  KeyRound,
 };
 
 interface ToolIconProps extends LucideProps {
