@@ -49,7 +49,17 @@ export type ToolIconName =
   | "FileCheck2"
   | "Palette"
   | "Regex"
-  | "KeyRound";
+  | "KeyRound"
+  | "Braces"
+  | "ShieldCheck"
+  | "Hash"
+  | "CalendarClock"
+  | "Binary"
+  | "Crop"
+  | "BarChart3"
+  | "Sigma"
+  | "Coins"
+  | "Globe";
 
 export interface ToolCategory {
   slug: CategorySlug;
@@ -1363,6 +1373,348 @@ export const TOOLS: ToolDefinition[] = [
       },
     ],
     relatedSlugs: ["regex-tester", "text-diff", "qr-code-generator", "color-palette-contrast"],
+  },
+  {
+    slug: "json-csv-formatter",
+    title: "JSON & CSV Formatter / Converter",
+    shortTitle: "JSON & CSV Tool",
+    category: "student-utilities",
+    description:
+      "Validate JSON syntax with line and column errors, beautify or minify JSON, and convert between JSON and CSV with live table preview locally.",
+    tagline: "Format JSON, spot syntax errors & convert CSV <-> JSON offline.",
+    iconName: "Braces",
+    popular: true,
+    recentlyAdded: true,
+    keywords: [
+      "json formatter",
+      "json validator",
+      "json to csv",
+      "csv to json",
+      "json minifier",
+      "csv viewer",
+    ],
+    instructions: [
+      "Choose Format & Validate JSON, JSON -> CSV, or CSV -> JSON and load a file or paste data.",
+      "Pick 2-space or 4-space indentation, optional A-Z key sorting, or CSV delimiter (, ; Tab).",
+      "Inspect validation status or live table preview, then copy or export the .json or .csv output.",
+    ],
+    faqs: [
+      {
+        q: "Does JSON & CSV conversion flatten nested JSON objects?",
+        a: "Yes. Nested object fields are flattened into dot-notation columns (such as address.city) when exporting JSON arrays to CSV.",
+      },
+      {
+        q: "Are my datasets uploaded to a server?",
+        a: "Never. Parsing, formatting, and table rendering execute 100% locally inside your browser.",
+      },
+    ],
+    relatedSlugs: ["text-diff", "regex-tester", "base64-url-jwt-decoder", "statistics-calculator"],
+  },
+  {
+    slug: "password-generator",
+    title: "Password & Passphrase Generator",
+    shortTitle: "Password Generator",
+    category: "student-utilities",
+    description:
+      "Generate cryptographic random passwords and memorable multi-word passphrases via Web Crypto API, calculate entropy bits, and check password strength offline.",
+    tagline: "Create high-entropy passwords & passphrases offline with Web Crypto.",
+    iconName: "ShieldCheck",
+    recentlyAdded: true,
+    keywords: [
+      "password generator",
+      "passphrase generator",
+      "password strength checker",
+      "entropy calculator",
+      "random password offline",
+    ],
+    instructions: [
+      "Pick Random Password, Memorable Passphrase, or Strength Checker mode.",
+      "Customize length, character pools, ambiguous-character filtering, or word count and separator.",
+      "Generate single or 5-password batches via crypto.getRandomValues() and copy cleanly.",
+    ],
+    faqs: [
+      {
+        q: "How random are the generated passwords?",
+        a: "Every character and word index is selected with window.crypto.getRandomValues() using rejection sampling to avoid modulo bias—never Math.random().",
+      },
+      {
+        q: "Does Strength Checker send my password anywhere?",
+        a: "No. Entropy and crack-time calculations happen purely in client memory without network requests or storage.",
+      },
+    ],
+    relatedSlugs: ["hash-uuid-generator", "base64-url-jwt-decoder", "qr-code-generator", "regex-tester"],
+  },
+  {
+    slug: "hash-uuid-generator",
+    title: "Hash (SHA-256) & UUID Generator",
+    shortTitle: "Hash & UUID Tool",
+    category: "student-utilities",
+    description:
+      "Compute SHA-256, SHA-512, SHA-384, and SHA-1 digests for text or local files, verify checksums, and generate UUID v4, ULID, and NanoID batches.",
+    tagline: "Generate SHA hashes, verify file checksums & mint UUIDs locally.",
+    iconName: "Hash",
+    recentlyAdded: true,
+    keywords: [
+      "sha256 generator",
+      "file checksum verifier",
+      "uuid v4 generator",
+      "ulid generator",
+      "nanoid generator",
+    ],
+    instructions: [
+      "In SHA-256 / File Checksum mode, type text or pick any local file to compute all 4 SHA digests instantly.",
+      "Paste a publisher checksum under Verify Against Expected Checksum to confirm exact integrity.",
+      "Switch to UUID / ULID / NanoID to mint batches of 1 to 25 cryptographic identifiers.",
+    ],
+    faqs: [
+      {
+        q: "Can I verify downloaded ZIP or ISO file checksums without uploading?",
+        a: "Yes. Select the file locally and your browser computes SHA-256 and SHA-512 directly in RAM via crypto.subtle.digest.",
+      },
+      {
+        q: "What is the difference between UUID v4, ULID, and NanoID?",
+        a: "UUID v4 is standard 36-char random IDs, ULID encodes a millisecond timestamp so IDs sort chronologically, and NanoID produces compact URL-safe strings.",
+      },
+    ],
+    relatedSlugs: ["password-generator", "base64-url-jwt-decoder", "json-csv-formatter", "regex-tester"],
+  },
+  {
+    slug: "cron-timestamp-converter",
+    title: "Unix Timestamp & Cron Explainer",
+    shortTitle: "Cron & Timestamp",
+    category: "productivity-tools",
+    description:
+      "Convert Unix seconds or milliseconds to ISO-8601 and local dates, explain 5-field cron expressions in plain English, and preview the next 5 run times.",
+    tagline: "Decode Unix timestamps & schedule 5-field cron jobs accurately.",
+    iconName: "CalendarClock",
+    recentlyAdded: true,
+    keywords: [
+      "unix timestamp converter",
+      "epoch converter",
+      "cron expression parser",
+      "cron generator",
+      "next cron runs",
+    ],
+    instructions: [
+      "Enter Unix seconds, milliseconds, or any ISO date string (or click Use Current Time) to view UTC, local, and relative conversions.",
+      "Type a 5-field cron expression or pick a quick preset such as Weekdays 8:30 AM.",
+      "Review the plain-English summary and the next 5 exact local scheduled execution times.",
+    ],
+    faqs: [
+      {
+        q: "Does the converter automatically detect Unix seconds vs. milliseconds?",
+        a: "Yes. 10-digit numbers are treated as Unix seconds while 13-digit numbers (>= 1e12) are interpreted as milliseconds.",
+      },
+      {
+        q: "Which cron format does it support?",
+        a: "Standard 5-field Unix/Linux/Cloudflare cron syntax: minute hour day-of-month month day-of-week, including */step, ranges, and lists.",
+      },
+    ],
+    relatedSlugs: ["timezone-meeting-planner", "exam-countdown", "daily-study-planner", "regex-tester"],
+  },
+  {
+    slug: "number-base-converter",
+    title: "Binary, Hex & Number Base Converter",
+    shortTitle: "Base Converter",
+    category: "academic-calculators",
+    description:
+      "Convert integers seamlessly between Binary, Octal, Decimal, Hexadecimal, and arbitrary bases (2-36) with BigInt precision, two's complement, and bitwise ops.",
+    tagline: "Convert Binary, Octal, Decimal, Hex & Two's Complement with BigInt.",
+    iconName: "Binary",
+    recentlyAdded: true,
+    keywords: [
+      "binary converter",
+      "hex to decimal",
+      "number base converter",
+      "twos complement calculator",
+      "bitwise calculator",
+    ],
+    instructions: [
+      "Select your Input Base (2, 8, 10, 16, 32, or 36) and type any integer or negative value.",
+      "Copy Binary, Octal, Decimal, Hex, custom base, or 8/16/32-bit Two's Complement outputs instantly.",
+      "Use the Binary Bitwise section at the bottom to compute A AND B, A OR B, and A XOR B.",
+    ],
+    faqs: [
+      {
+        q: "Does this handle numbers larger than JavaScript's 53-bit integer limit?",
+        a: "Yes. All conversions use arbitrary-precision BigInt math so 64-bit and 128-bit values convert accurately.",
+      },
+      {
+        q: "Does it accept 0x or 0b prefixes?",
+        a: "Yes. Common prefixes like 0x, 0b, and 0o as well as spaces or underscores are handled automatically.",
+      },
+    ],
+    relatedSlugs: ["unit-converter", "equation-matrix-solver", "statistics-calculator", "percentage-calculator"],
+  },
+  {
+    slug: "image-cropper-passport",
+    title: "Image Cropper & Passport Photo Maker",
+    shortTitle: "Crop & Passport Photo",
+    category: "student-utilities",
+    description:
+      "Crop JPG, PNG, or WebP images to exact Passport (35x45mm), US Visa (2x2 in), 1:1, 4:3, or 16:9 ratios and export an A4 printable photo sheet PDF locally.",
+    tagline: "Frame exact ID/passport ratios & print A4 photo sheets offline.",
+    iconName: "Crop",
+    recentlyAdded: true,
+    keywords: [
+      "passport photo maker",
+      "image cropper",
+      "35x45mm photo crop",
+      "2x2 visa photo",
+      "a4 passport photo sheet pdf",
+    ],
+    instructions: [
+      "Upload a portrait or image locally from your device and choose an aspect ratio preset.",
+      "Fine-tune Zoom, Horizontal/Vertical Pan, Rotation, and Backdrop color against the live preview.",
+      "Download a single JPG/PNG file or click A4 Print Sheet PDF to arrange multiple exact-scale copies on A4.",
+    ],
+    faqs: [
+      {
+        q: "Are my personal ID photos uploaded to any server?",
+        a: "Never. Cropping, zooming, and A4 PDF layout generation run 100% inside your browser using HTML5 Canvas and jsPDF.",
+      },
+      {
+        q: "Can I shrink the downloaded passport photo under a portal KB limit?",
+        a: "Yes—after downloading your cropped JPG, drop it into StudentKit's Image Compressor to cap it at 50 KB or 100 KB.",
+      },
+    ],
+    relatedSlugs: ["image-compressor", "jpg-to-pdf", "color-palette-contrast", "resume-builder"],
+  },
+  {
+    slug: "statistics-calculator",
+    title: "Statistics & Standard Deviation Calculator",
+    shortTitle: "Stats Calculator",
+    category: "academic-calculators",
+    description:
+      "Compute mean, median, mode, sample and population standard deviation, variance, quartiles (Q1/Q3/IQR), Z-scores, and frequency histograms locally.",
+    tagline: "Analyze numeric datasets, std dev, quartiles & Z-scores offline.",
+    iconName: "BarChart3",
+    recentlyAdded: true,
+    keywords: [
+      "statistics calculator",
+      "standard deviation calculator",
+      "mean median mode",
+      "variance iqr calculator",
+      "z score calculator",
+    ],
+    instructions: [
+      "Paste numbers separated by commas, spaces, tabs, or line breaks (or load the sample dataset).",
+      "Review Mean, Median, Mode(s), Sample & Population Standard Deviation, Min/Max, and Quartiles immediately.",
+      "Inspect the frequency histogram and enter any raw score X to calculate its Z-score.",
+    ],
+    faqs: [
+      {
+        q: "What is the difference between Sample (s) and Population (σ) standard deviation?",
+        a: "Sample standard deviation divides squared deviations by (n − 1) using Bessel's correction for sample datasets, whereas Population divides by n.",
+      },
+      {
+        q: "Can I copy the complete statistical summary?",
+        a: "Yes. Click Copy Summary in the toolbar to copy all calculated metrics formatted cleanly for lab reports.",
+      },
+    ],
+    relatedSlugs: ["percentage-calculator", "equation-matrix-solver", "cgpa-calculator", "json-csv-formatter"],
+  },
+  {
+    slug: "equation-matrix-solver",
+    title: "Matrix & Quadratic Equation Solver",
+    shortTitle: "Matrix & Equation",
+    category: "academic-calculators",
+    description:
+      "Multiply, add, subtract, transpose, invert, and find determinants of 2x2 or 3x3 matrices plus solve quadratic equations (real and complex roots) offline.",
+    tagline: "Solve 2x2/3x3 matrices & quadratic equations step-free locally.",
+    iconName: "Sigma",
+    recentlyAdded: true,
+    keywords: [
+      "matrix calculator",
+      "matrix multiplication inverse",
+      "determinant calculator",
+      "quadratic equation solver",
+      "linear algebra tool",
+    ],
+    instructions: [
+      "Choose Matrix Calculator (2x2 or 3x3) or Quadratic Equation Solver at the top.",
+      "For matrices, edit values in Matrix A and Matrix B and pick A × B, A + B, A − B, Inverse(A), or Transpose(A).",
+      "For quadratic equations, enter coefficients a, b, and c to view discriminant, vertex, and real/complex roots.",
+    ],
+    faqs: [
+      {
+        q: "Does the quadratic solver handle negative discriminants?",
+        a: "Yes. When b² − 4ac is negative, it automatically outputs exact complex conjugate roots in a + bi form.",
+      },
+      {
+        q: "When is a matrix non-invertible?",
+        a: "When the determinant equals 0 (singular matrix), the calculator clearly reports that no inverse exists.",
+      },
+    ],
+    relatedSlugs: ["statistics-calculator", "number-base-converter", "unit-converter", "percentage-calculator"],
+  },
+  {
+    slug: "loan-compound-calculator",
+    title: "Loan EMI & Compound Interest Calculator",
+    shortTitle: "EMI & Compound",
+    category: "academic-calculators",
+    description:
+      "Calculate student loan monthly EMI, total interest, and yearly amortization tables, plus model compound savings and SIP growth locally in your browser.",
+    tagline: "Plan education loan EMIs & compound wealth schedules offline.",
+    iconName: "Coins",
+    recentlyAdded: true,
+    keywords: [
+      "education loan emi calculator",
+      "emi calculator",
+      "compound interest calculator",
+      "sip calculator",
+      "loan amortization schedule",
+    ],
+    instructions: [
+      "Switch between Education Loan & EMI Calculator and Compound Interest & SIP Planner.",
+      "Enter principal, annual interest rate, and tenure years (plus optional monthly savings in SIP mode).",
+      "Review monthly EMI, total interest vs. principal breakdown, and the full year-by-year schedule table.",
+    ],
+    faqs: [
+      {
+        q: "How is monthly loan EMI computed?",
+        a: "Using the standard reducing-balance amortization formula: P × r × (1+r)^n / ((1+r)^n − 1), where r is monthly rate and n is total months.",
+      },
+      {
+        q: "Are my financial figures stored or sent online?",
+        a: "No. Everything computes locally in browser memory—zero tracking or cloud storage.",
+      },
+    ],
+    relatedSlugs: ["percentage-calculator", "statistics-calculator", "cgpa-calculator", "unit-converter"],
+  },
+  {
+    slug: "timezone-meeting-planner",
+    title: "World Timezone & Meeting Overlap Planner",
+    shortTitle: "Timezone Planner",
+    category: "productivity-tools",
+    description:
+      "Compare multiple world timezones side-by-side, drag the meeting hour slider to spot daytime 8 AM–9 PM overlap, and copy formatted invite schedules.",
+    tagline: "Coordinate study groups & remote teams across timezones offline.",
+    iconName: "Globe",
+    recentlyAdded: true,
+    keywords: [
+      "timezone converter",
+      "world clock meeting planner",
+      "utc time overlap",
+      "remote team timezones",
+      "study group timezone",
+    ],
+    instructions: [
+      "Pick a meeting date and slide the UTC Reference Time bar to preview all selected cities simultaneously.",
+      "Add or remove major global cities (New York, London, Berlin, Dubai, Bengaluru, Singapore, Tokyo, Sydney).",
+      "Look for green daytime cards (8 AM–9 PM) and click Copy Invite Times to share the schedule.",
+    ],
+    faqs: [
+      {
+        q: "Does this automatically account for Daylight Saving Time (DST)?",
+        a: "Yes. Formatting relies on your browser's native Intl.DateTimeFormat IANA timezone database, which applies historical and future DST transitions for the date you choose.",
+      },
+      {
+        q: "Can I use it offline when traveling?",
+        a: "Yes. Once loaded, timezone conversions execute completely offline without external weather or clock APIs.",
+      },
+    ],
+    relatedSlugs: ["cron-timestamp-converter", "timetable-maker", "exam-countdown", "daily-study-planner"],
   },
 ];
 

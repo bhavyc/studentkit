@@ -187,6 +187,76 @@ const Base64UrlJwtTool = dynamic(
     ),
   { loading: LoadingPane }
 );
+const JsonCsvFormatterTool = dynamic(
+  () =>
+    import("@/components/tools/utilities/JsonCsvFormatterTool").then(
+      (m) => m.JsonCsvFormatterTool
+    ),
+  { loading: LoadingPane }
+);
+const PasswordGeneratorTool = dynamic(
+  () =>
+    import("@/components/tools/utilities/PasswordGeneratorTool").then(
+      (m) => m.PasswordGeneratorTool
+    ),
+  { loading: LoadingPane }
+);
+const HashUuidGeneratorTool = dynamic(
+  () =>
+    import("@/components/tools/utilities/HashUuidGeneratorTool").then(
+      (m) => m.HashUuidGeneratorTool
+    ),
+  { loading: LoadingPane }
+);
+const CronTimestampTool = dynamic(
+  () =>
+    import("@/components/tools/productivity/CronTimestampTool").then(
+      (m) => m.CronTimestampTool
+    ),
+  { loading: LoadingPane }
+);
+const NumberBaseConverterTool = dynamic(
+  () =>
+    import("@/components/tools/calculators/NumberBaseConverterTool").then(
+      (m) => m.NumberBaseConverterTool
+    ),
+  { loading: LoadingPane }
+);
+const ImageCropperPassportTool = dynamic(
+  () =>
+    import("@/components/tools/utilities/ImageCropperPassportTool").then(
+      (m) => m.ImageCropperPassportTool
+    ),
+  { loading: LoadingPane }
+);
+const StatisticsCalculatorTool = dynamic(
+  () =>
+    import("@/components/tools/calculators/StatisticsCalculatorTool").then(
+      (m) => m.StatisticsCalculatorTool
+    ),
+  { loading: LoadingPane }
+);
+const EquationMatrixSolverTool = dynamic(
+  () =>
+    import("@/components/tools/calculators/EquationMatrixSolverTool").then(
+      (m) => m.EquationMatrixSolverTool
+    ),
+  { loading: LoadingPane }
+);
+const LoanCompoundCalculatorTool = dynamic(
+  () =>
+    import("@/components/tools/calculators/LoanCompoundCalculatorTool").then(
+      (m) => m.LoanCompoundCalculatorTool
+    ),
+  { loading: LoadingPane }
+);
+const TimezonePlannerTool = dynamic(
+  () =>
+    import("@/components/tools/productivity/TimezonePlannerTool").then(
+      (m) => m.TimezonePlannerTool
+    ),
+  { loading: LoadingPane }
+);
 
 export function ToolRenderer({ slug }: { slug: string }) {
   switch (slug) {
@@ -280,6 +350,26 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <RegexTesterTool />;
     case "base64-url-jwt-decoder":
       return <Base64UrlJwtTool />;
+    case "json-csv-formatter":
+      return <JsonCsvFormatterTool />;
+    case "password-generator":
+      return <PasswordGeneratorTool />;
+    case "hash-uuid-generator":
+      return <HashUuidGeneratorTool />;
+    case "cron-timestamp-converter":
+      return <CronTimestampTool />;
+    case "number-base-converter":
+      return <NumberBaseConverterTool />;
+    case "image-cropper-passport":
+      return <ImageCropperPassportTool />;
+    case "statistics-calculator":
+      return <StatisticsCalculatorTool />;
+    case "equation-matrix-solver":
+      return <EquationMatrixSolverTool />;
+    case "loan-compound-calculator":
+      return <LoanCompoundCalculatorTool />;
+    case "timezone-meeting-planner":
+      return <TimezonePlannerTool />;
 
     default:
       return null;

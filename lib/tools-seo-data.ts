@@ -780,4 +780,184 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
   },
+  "json-csv-formatter": {
+    seoTitle: "JSON & CSV Formatter Free — Validate & Convert",
+    metaDescription:
+      "Validate JSON syntax with line errors, beautify or minify payloads, and convert JSON to CSV or CSV to JSON with live table preview in your browser.",
+    overview:
+      "JSON & CSV Formatter / Converter validates JSON payloads with exact line and column diagnostics, formats or minifies structures, sorts object keys alphabetically, and converts cleanly between JSON and RFC 4180 CSV with a live table preview.",
+    useCases: [
+      "Debug malformed API JSON responses and format raw minified payloads before committing.",
+      "Convert scraped or API JSON arrays into clean CSV spreadsheets for Excel and Google Sheets.",
+      "Transform CSV gradebooks or survey exports into structured JSON arrays for web projects.",
+    ],
+    extraFaqs: [
+      {
+        q: "Does the CSV parser handle commas and quotes inside cells?",
+        a: "Yes. StudentKit implements RFC 4180 quoted-field parsing so commas, escaped double quotes, and multi-line values stay intact.",
+      },
+    ],
+  },
+  "password-generator": {
+    seoTitle: "Password & Passphrase Generator — Web Crypto Free",
+    metaDescription:
+      "Generate cryptographic random passwords and memorable passphrases using Web Crypto API, check bit entropy, and test strength locally offline.",
+    overview:
+      "Password & Passphrase Generator uses your browser's cryptographically secure Web Crypto API to generate strong random passwords, Diceware-style word passphrases, and real-time Shannon bit-entropy audits completely offline.",
+    useCases: [
+      "Create unique 16–32 character passwords for university portals, GitHub, and cloud accounts.",
+      "Generate easy-to-type capitalized word passphrases with separators and numbers.",
+      "Check entropy bits and character coverage of an existing password locally without leaking it online.",
+    ],
+    extraFaqs: [
+      {
+        q: "What is Exclude Ambiguous characters?",
+        a: "It removes visually confusing characters such as 0, O, 1, l, and I so passwords are easy to read and retype cleanly.",
+      },
+    ],
+  },
+  "hash-uuid-generator": {
+    seoTitle: "SHA-256 Hash & UUID Generator — File Checksum Free",
+    metaDescription:
+      "Compute SHA-256, SHA-512, SHA-384, and SHA-1 hashes for text or local files and generate UUID v4, ULID, and NanoID batches privately in your browser.",
+    overview:
+      "Hash (SHA-256) & UUID Generator computes cryptographic SHA-1, SHA-256, SHA-384, and SHA-512 digests via Web Crypto subtle hashing for both plain text and local files, alongside instant checksum comparison and batch UUID v4, ULID, and NanoID generation.",
+    useCases: [
+      "Verify SHA-256 checksums of downloaded software installers, datasets, and PDFs without uploading.",
+      "Generate batches of UUID v4 primary keys, sortable ULIDs, or compact NanoIDs while building APIs.",
+      "Compare expected publisher hashes against computed file digests in one paste.",
+    ],
+    extraFaqs: [
+      {
+        q: "Is there a file size limit for local checksum verification?",
+        a: "Browser tab memory safely supports files up to 150 MB directly via ArrayBuffer subtle hashing.",
+      },
+    ],
+  },
+  "cron-timestamp-converter": {
+    seoTitle: "Cron Explainer & Unix Timestamp Converter Free",
+    metaDescription:
+      "Convert Unix seconds and milliseconds to UTC/local ISO dates, explain 5-field cron expressions, and preview the next 5 scheduled runs locally.",
+    overview:
+      "Unix Timestamp & Cron Explainer translates epoch seconds, milliseconds, and ISO date strings bidirectionally and validates 5-field cron schedules in plain English alongside the next 5 upcoming execution timestamps.",
+    useCases: [
+      "Convert database epoch integers or JWT iat/exp numbers into readable local and UTC timestamps.",
+      "Verify weekday, hourly, or monthly cron schedules before deploying Cloudflare Workers or GitHub Actions.",
+      "Check upcoming cron firing times locally without running test servers.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I type ISO dates like 2026-12-28T10:30:00Z into the timestamp box?",
+        a: "Yes. Both numeric Unix epochs and standard ISO/date strings are parsed automatically into Unix seconds, milliseconds, and relative time.",
+      },
+    ],
+  },
+  "number-base-converter": {
+    seoTitle: "Binary, Hex & Number Base Converter Free Online",
+    metaDescription:
+      "Convert binary, octal, decimal, hex, and base 2-36 integers with BigInt precision, 8/16/32-bit two's complement, and bitwise AND/OR/XOR tools.",
+    overview:
+      "Binary, Hex & Number Base Converter uses JavaScript BigInt arithmetic so computer science and engineering students can convert arbitrarily large integers across Binary, Octal, Decimal, Hexadecimal, and custom bases (2–36), inspect two's complement representations, and evaluate bitwise logic.",
+    useCases: [
+      "Check digital logic homework conversions between binary, hex, and two's complement signed bytes.",
+      "Convert 64-bit memory addresses, bitmasks, and color channels without floating-point rounding.",
+      "Test binary AND, OR, and XOR bitmask operations interactively.",
+    ],
+    extraFaqs: [
+      {
+        q: "How are negative integers shown in Two's Complement?",
+        a: "StudentKit masks values to 8-bit, 16-bit, or 32-bit unsigned bit widths using BigInt.asUintN so negative signed integers display exact two's complement bit patterns.",
+      },
+    ],
+  },
+  "image-cropper-passport": {
+    seoTitle: "Image Cropper & Passport Photo Maker — A4 PDF",
+    metaDescription:
+      "Crop photos to Passport 35x45mm, US Visa 2x2, or square ratios and export single JPG/PNG files or A4 print-ready photo sheet PDFs in your browser.",
+    overview:
+      "Image Cropper & Passport Photo Maker lets students, applicants, and creators crop portrait photos locally with zoom, pan, rotation, and background fill controls—and export either individual cropped JPG/PNG files or multi-copy A4 PDF print sheets.",
+    useCases: [
+      "Prepare exact 35x45mm passport or 2x2 inch visa/exam portal headshots without Photoshop.",
+      "Arrange 8 or 12 exact-scale passport photos onto a single A4 PDF for affordable local printing.",
+      "Crop square avatars or 16:9 presentation thumbnails privately with zero uploads.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I adjust face alignment and tilt before downloading?",
+        a: "Yes. Use the Zoom, Horizontal Pan, Vertical Pan, and Straighten/Rotate sliders with live Canvas preview.",
+      },
+    ],
+  },
+  "statistics-calculator": {
+    seoTitle: "Statistics & Standard Deviation Calculator Free",
+    metaDescription:
+      "Calculate mean, median, mode, variance, sample and population standard deviation, quartiles, IQR, Z-scores, and frequency histograms locally.",
+    overview:
+      "Statistics & Standard Deviation Calculator turns raw comma-, space-, or newline-separated numeric datasets into complete descriptive statistics including averages, spread metrics, quartiles, frequency bin histograms, and Z-scores directly in your browser.",
+    useCases: [
+      "Compute lab experiment averages, standard deviation, and outliers for physics and biology reports.",
+      "Inspect exam score distributions with Q1, Q3, IQR, and histogram bins.",
+      "Calculate Z-scores quickly for probability and statistics coursework.",
+    ],
+    extraFaqs: [
+      {
+        q: "What happens if a dataset has multiple modes or no repeated numbers?",
+        a: "All tied highest-frequency values are listed when multi-modal, and None is displayed if every value occurs only once.",
+      },
+    ],
+  },
+  "equation-matrix-solver": {
+    seoTitle: "Matrix & Quadratic Equation Solver Free Online",
+    metaDescription:
+      "Compute 2x2 and 3x3 matrix multiplication, determinant, transpose, and inverse alongside quadratic roots and parabola vertex locally in browser.",
+    overview:
+      "Matrix & Quadratic Equation Solver provides instant linear algebra operations for 2x2 and 3x3 matrices (multiplication, addition, subtraction, determinant, transpose, and inverse) alongside a quadratic formula solver reporting real/complex roots, discriminant, and vertex.",
+    useCases: [
+      "Verify linear algebra matrix multiplication, determinants, and cofactor inverses during study.",
+      "Solve quadratic equations with complex roots and inspect parabola vertices accurately.",
+      "Quickly double-check engineering mechanics and systems of equations assignments.",
+    ],
+    extraFaqs: [
+      {
+        q: "Does matrix multiplication support both 2x2 and 3x3 matrices?",
+        a: "Yes. Toggle cleanly between 2x2 and 3x3 grid sizes while preserving existing corner entries.",
+      },
+    ],
+  },
+  "loan-compound-calculator": {
+    seoTitle: "Loan EMI & Compound Interest Calculator Free",
+    metaDescription:
+      "Calculate student loan monthly EMI, total interest, and yearly amortization schedules plus compound savings and SIP growth privately in browser.",
+    overview:
+      "Loan EMI & Compound Interest Calculator helps students and graduates model education loan repayments with full year-by-year principal/interest amortization tables, and simulate long-term compound savings and monthly SIP investments locally.",
+    useCases: [
+      "Compare education loan tenure options and see how rate changes impact total interest paid.",
+      "Estimate compound wealth growth from monthly student internship savings or SIP contributions.",
+      "Review annual ending balances and cumulative interest breakdowns cleanly.",
+    ],
+    extraFaqs: [
+      {
+        q: "Is the EMI calculator currency-neutral?",
+        a: "Yes. All outputs work smoothly with any currency (INR, USD, EUR, GBP) since interest rate percentages and principal scales apply uniformly.",
+      },
+    ],
+  },
+  "timezone-meeting-planner": {
+    seoTitle: "World Timezone & Meeting Overlap Planner Free",
+    metaDescription:
+      "Compare global timezones side-by-side, find daytime 8 AM-9 PM meeting overlap across cities, and copy clean invite schedules offline in browser.",
+    overview:
+      "World Timezone & Meeting Overlap Planner compares global cities simultaneously using your browser's IANA timezone database, highlights friendly 8 AM–9 PM daytime windows as you drag the UTC slider, and generates ready-to-copy meeting invites.",
+    useCases: [
+      "Schedule international hackathons, study groups, and remote standups without time math errors.",
+      "Check DST-adjusted local times across US, Europe, India, Singapore, Japan, and Australia.",
+      "Copy a multi-timezone breakdown straight into Slack, Discord, or email invitations.",
+    ],
+    extraFaqs: [
+      {
+        q: "Can I add or remove cities from the comparison grid?",
+        a: "Yes. Select any major global city from the dropdown to add it, or remove cities you don't need.",
+      },
+    ],
+  },
 };
