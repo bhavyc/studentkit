@@ -1,4 +1,5 @@
 import type { ToolFAQ } from "@/lib/tools-registry";
+import { EXTRA_100_SEO } from "@/lib/tools-extra-seo";
 
 export interface ToolSeoContent {
   seoTitle: string; // Combined with " | StudentKit" (+13 chars) -> target 50-60 chars total
@@ -960,4 +961,5 @@ export const TOOL_SEO_DATA: Record<string, ToolSeoContent> = {
       },
     ],
   },
+  ...EXTRA_100_SEO,
 };

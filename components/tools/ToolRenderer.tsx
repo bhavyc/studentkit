@@ -257,6 +257,55 @@ const TimezonePlannerTool = dynamic(
     ),
   { loading: LoadingPane }
 );
+const UnitStemConverterTool = dynamic(
+  () =>
+    import("@/components/tools/batch/UnitStemConverterTool").then(
+      (m) => m.UnitStemConverterTool
+    ),
+  { loading: LoadingPane }
+);
+const MathPhysicsCalculatorTool = dynamic(
+  () =>
+    import("@/components/tools/batch/MathPhysicsCalculatorTool").then(
+      (m) => m.MathPhysicsCalculatorTool
+    ),
+  { loading: LoadingPane }
+);
+const TextDevTransformerTool = dynamic(
+  () =>
+    import("@/components/tools/batch/TextDevTransformerTool").then(
+      (m) => m.TextDevTransformerTool
+    ),
+  { loading: LoadingPane }
+);
+const CssDesignGeneratorsTool = dynamic(
+  () =>
+    import("@/components/tools/batch/CssDesignGeneratorsTool").then(
+      (m) => m.CssDesignGeneratorsTool
+    ),
+  { loading: LoadingPane }
+);
+const CanvasImageSuiteTool = dynamic(
+  () =>
+    import("@/components/tools/batch/CanvasImageSuiteTool").then(
+      (m) => m.CanvasImageSuiteTool
+    ),
+  { loading: LoadingPane }
+);
+const PdfExtraSuiteTool = dynamic(
+  () =>
+    import("@/components/tools/batch/PdfExtraSuiteTool").then(
+      (m) => m.PdfExtraSuiteTool
+    ),
+  { loading: LoadingPane }
+);
+const InteractiveStudySuiteTool = dynamic(
+  () =>
+    import("@/components/tools/batch/InteractiveStudySuiteTool").then(
+      (m) => m.InteractiveStudySuiteTool
+    ),
+  { loading: LoadingPane }
+);
 
 export function ToolRenderer({ slug }: { slug: string }) {
   switch (slug) {
@@ -370,6 +419,120 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <LoanCompoundCalculatorTool />;
     case "timezone-meeting-planner":
       return <TimezonePlannerTool />;
+
+    case "length-distance-converter":
+    case "weight-mass-converter":
+    case "temperature-converter":
+    case "speed-velocity-converter":
+    case "area-land-converter":
+    case "volume-capacity-converter":
+    case "data-storage-converter":
+    case "time-duration-converter":
+    case "pressure-converter":
+    case "energy-power-converter":
+    case "angle-radian-converter":
+    case "frequency-wavelength-converter":
+    case "fuel-economy-converter":
+    case "roman-numeral-converter":
+      return <UnitStemConverterTool slug={slug} />;
+
+    case "scientific-notation-converter":
+    case "fraction-calculator":
+    case "ratio-proportion-calculator":
+    case "prime-factorization-lcm-gcd":
+    case "circle-sphere-calculator":
+    case "triangle-pythagoras-calculator":
+    case "cylinder-cone-volume-calculator":
+    case "slope-distance-midpoint-calculator":
+    case "ohms-law-circuit-calculator":
+    case "kinematics-motion-calculator":
+    case "molarity-dilution-calculator":
+    case "permutation-combination-calculator":
+    case "probability-odds-calculator":
+    case "bmi-bmr-health-calculator":
+    case "discount-sale-price-calculator":
+    case "gst-vat-tax-calculator":
+    case "tip-bill-splitter":
+    case "profit-margin-markup-calculator":
+    case "simple-interest-calculator":
+    case "age-birthday-calculator":
+    case "date-difference-calculator":
+    case "reading-time-wpm-calculator":
+    case "grade-needed-final-exam":
+    case "weighted-average-calculator":
+      return <MathPhysicsCalculatorTool slug={slug} />;
+
+    case "case-converter":
+    case "slug-url-generator":
+    case "remove-duplicate-lines":
+    case "find-and-replace-text":
+    case "line-numbering-prefix-suffix":
+    case "text-reverser-upside-down":
+    case "whitespace-line-break-cleaner":
+    case "morse-code-translator":
+    case "binary-hex-ascii-text":
+    case "caesar-rot13-cipher":
+    case "lorem-ipsum-generator":
+    case "word-frequency-analyzer":
+    case "fancy-unicode-text-generator":
+    case "markdown-table-generator":
+    case "list-to-json-sql-csv":
+    case "email-url-extractor":
+    case "html-entity-encoder":
+    case "html-markdown-converter":
+    case "yaml-json-converter":
+    case "xml-json-formatter":
+    case "sql-formatter-beautifier":
+    case "css-minifier-beautifier":
+    case "js-object-json-converter":
+      return <TextDevTransformerTool slug={slug} />;
+
+    case "css-box-shadow-generator":
+    case "css-gradient-generator":
+    case "css-border-radius-glassmorphism":
+    case "css-flexbox-grid-playground":
+    case "px-rem-em-vw-converter":
+    case "svg-to-data-uri-optimizer":
+    case "meta-tag-og-generator":
+      return <CssDesignGeneratorsTool slug={slug} />;
+
+    case "image-format-converter":
+    case "image-filters-grayscale":
+    case "image-rotate-flip":
+    case "image-watermark-tool":
+    case "image-color-picker-eyedropper":
+    case "favicon-app-icon-generator":
+    case "meme-caption-maker":
+    case "aspect-ratio-padding-maker":
+      return <CanvasImageSuiteTool slug={slug} />;
+
+    case "dice-coin-wheel-randomizer":
+    case "random-number-range-generator":
+    case "countdown-stopwatch-timer":
+    case "habit-streak-tracker":
+    case "reading-log-book-tracker":
+    case "cornell-notes-generator":
+    case "lab-report-cover-generator":
+    case "resume-action-verb-finder":
+    case "chicago-harvard-citation-generator":
+    case "bibtex-ieee-citation-generator":
+    case "gpa-weighted-target-planner":
+    case "gpa-4-vs-10-scale-guide":
+    case "typing-speed-test":
+    case "brain-dump-scratchpad":
+      return <InteractiveStudySuiteTool slug={slug} />;
+
+    case "pdf-metadata-editor":
+    case "pdf-reverse-pages":
+    case "pdf-rotate-odd-even":
+    case "pdf-blank-page-inserter":
+    case "pdf-grayscale-converter":
+    case "pdf-2-up-handout-maker":
+    case "pdf-page-size-inspector":
+    case "images-to-a4-grid-pdf":
+    case "text-to-pdf-converter":
+    case "study-timetable-pdf-exporter":
+      return <PdfExtraSuiteTool slug={slug} />;
 
     default:
       return null;

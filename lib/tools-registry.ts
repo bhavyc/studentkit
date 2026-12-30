@@ -1,3 +1,5 @@
+import { EXTRA_100_TOOLS } from "@/lib/tools-extra-definitions";
+
 export type CategorySlug =
   | "pdf-tools"
   | "study-tools"
@@ -59,7 +61,35 @@ export type ToolIconName =
   | "BarChart3"
   | "Sigma"
   | "Coins"
-  | "Globe";
+  | "Globe"
+  | "Ruler"
+  | "Weight"
+  | "Thermometer"
+  | "Gauge"
+  | "Droplet"
+  | "HardDrive"
+  | "Clock"
+  | "Zap"
+  | "Compass"
+  | "Activity"
+  | "Divide"
+  | "FlaskConical"
+  | "Dices"
+  | "HeartPulse"
+  | "Tag"
+  | "DollarSign"
+  | "Link2"
+  | "ListOrdered"
+  | "Search"
+  | "Sparkles"
+  | "Table"
+  | "Code2"
+  | "FileCode2"
+  | "Wand2"
+  | "BookOpen"
+  | "NotebookPen"
+  | "Keyboard"
+  | "FilePlus2";
 
 export interface ToolCategory {
   slug: CategorySlug;
@@ -1716,6 +1746,7 @@ export const TOOLS: ToolDefinition[] = [
     ],
     relatedSlugs: ["cron-timestamp-converter", "timetable-maker", "exam-countdown", "daily-study-planner"],
   },
+  ...EXTRA_100_TOOLS,
 ];
 
 export function getCategoryBySlug(slug: string): ToolCategory | undefined {
